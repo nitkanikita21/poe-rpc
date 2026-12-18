@@ -1,0 +1,117 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  poe-rpc — Discord Rich Presence для Path of Exile 2
+#  Файл перечитується на льоту: зберіг — статус оновився за секунду.
+#  Помилка в файлі → у консолі буде повідомлення, працює попередня версія.
+# ═══════════════════════════════════════════════════════════════════════
+
+# Discord Application ID. Цей — офіційний «Path of Exile 2».
+# Свій застосунок з Developer Portal = своя назва в «Грає в …».
+client_id = "1328876348361412619"
+
+# Звідки Discord бере картинки для {zone_img} / {class_img}.
+assets_url = "https://raw.githubusercontent.com/nitkanikita21/poe-rpc/main/assets"
+
+# Шлях до Client.txt, якщо автопошук (Steam-бібліотеки, процес гри) не знайшов.
+# log_path = "/mnt/games/SteamLibrary/steamapps/common/Path of Exile 2/logs/Client.txt"
+
+# ───────────────────────────── ШАБЛОНИ ──────────────────────────────────
+#
+#  {змінна}             підставити значення
+#  [ ... ]              необов'язковий шматок: зникає, якщо хоч одна змінна
+#                       всередині порожня або лічильник = 0. Можна вкладати.
+#  {n|форма|форми|форм} число + слово в правильній формі (укр.: 1 мапа, 3 мапи, 5 мап)
+#  {n|form|forms}       те саме англійською (1 map, 2 maps)
+#  {{ }} [[ ]]          буквальні дужки
+#
+#  ЗОНА
+#   {zone}          назва мовою гри                 Кладбище Вечных / Domicile
+#   {zone_en}       англійська назва (порожня, якщо збігається з {zone})
+#   {zone_id}       внутрішній ID                   MapDomicile
+#   {zone_kind}     кампанія / мапа / місто / сховище / інше
+#   {act}           номер акту (кампанія)           3
+#   {area_level}    рівень зони                     77
+#   {panel}         відкрита панель                 Atlas / Акт 4
+#   {wiki_url}      посилання на зону в poe2wiki
+#
+#  ПЕРСОНАЖ  (з останнього підвищення рівня в лозі)
+#   {char}          нік                             nitkanikita
+#   {class}         клас мовою гри                  Инферналист
+#   {class_en}      клас англійською                Infernalist
+#   {level}         рівень                          85
+#
+#  ГРУПА  (хто зайшов у твою зону після тебе)
+#   {party}         «2/6» або порожньо, якщо сам
+#   {party_size} {party_max} {party_names}
+#
+#  СЕСІЯ  (з запуску гри; лічильник 0 = «порожній» для [ ])
+#   {deaths}        смертей за сесію
+#   {zone_deaths}   смертей у поточній зоні
+#   {levels_gained} рівнів набрано
+#   {maps_done}     різних мап пройдено (повернення порталом не рахується)
+#   {zones_visited} різних зон відвідано
+#   {trades}        угод з гравцями
+#
+#  ЧАС  (текстом; статус оновлюється раз на хвилину, якщо вони є в шаблоні)
+#   {zone_time}     у зоні                          12 хв
+#   {session_time}  з запуску гри                   2 год 05 хв
+#   {last_death_ago} від останньої смерті           7 хв
+#   {clock}         поточний час                    21:37
+#
+#  ІНШЕ
+#   {afk}           «AFK» або порожньо
+#   {game}          Path of Exile 2
+#   {zone_img} {class_img}   URL артів зони / портрета класу
+#   {assets}        = assets_url
+#
+#  ПОЛЯ: details (верхній рядок), state (нижній), large_image / large_text
+#  (велика картинка й підказка), small_image / small_text, timer, buttons.
+#  timer = "zone" | "session" | "none" — живий таймер Discord.
+#  buttons — до 2 кнопок {label, url}; кнопка з порожнім url не показується.
+#  Картинка — будь-який https-URL; порожньо — без картинки.
+#
+#  ПОРЯДОК: [presence.default] → контекст (campaign / map / town / hideout /
+#  other / menu) → панель (atlas / panel) → afk. Кожна наступна секція
+#  перекриває лише ті поля, які в ній вказані.
+# ─────────────────────────────────────────────────────────────────────────
+
+[presence.default]
+details = "{zone}"
+state = "{class} · {level} рівень[ · група {party}]"
+large_image = "{zone_img}"
+large_text = "{zone}[ — {zone_en}][ · ☠ {deaths|смерть|смерті|смертей} за сесію]"
+small_image = "{class_img}"
+small_text = "{char} — {class} {level}[ · +{levels_gained|рівень|рівні|рівнів} за сесію]"
+timer = "zone"
+buttons = [{ label = "Зона на вікі", url = "{wiki_url}" }]
+
+[presence.campaign]
+details = "Акт {act} · {zone}"
+
+[presence.map]
+details = "{zone} · рівень {area_level}"
+large_text = "{zone}[ — {zone_en}] · мапа №{maps_done} за сесію[ · ☠ {zone_deaths} тут]"
+
+[presence.town]
+details = "{zone} (місто)"
+
+[presence.hideout]
+details = "{zone} (сховище)"
+state = "{class} · {level} рівень[ · {maps_done|мапа|мапи|мап} за сесію]"
+
+[presence.other]
+
+[presence.menu]
+details = "У меню"
+large_image = "{assets}/zones/atlas.jpg"
+large_text = "{game}"
+timer = "session"
+buttons = []
+
+[presence.atlas]
+details = "Планує маршрут на Атласі"
+
+[presence.panel]
+details = "Дивиться карту: {panel}"
+
+[presence.afk]
+state = "AFK · {class} {level}"

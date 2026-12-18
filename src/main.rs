@@ -11,6 +11,7 @@ mod parse;
 mod presence;
 mod state;
 mod tail;
+mod template;
 
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -29,18 +30,19 @@ const PROC_EVERY: Duration = Duration::from_secs(3);
 
 enum Msg {
     LogTouched,
+    ConfigTouched,
     /// `None` — гра не запущена; `Some(dir)` — запущена (тека, якщо відома).
     Game(Option<Option<PathBuf>>),
     Quit,
 }
 
 fn main() -> Result<()> {
-    let cfg = config::load()?;
-    if let Some(p) = config::config_path() {
-        eprintln!("[poe-rpc] конфіг: {}", p.display());
-    }
-
+    let mut cfg = config::load()?;
     let (tx, rx) = mpsc::channel::<Msg>();
+    let _config_watch = config::config_path().and_then(|p| {
+        eprintln!("[poe-rpc] конфіг: {}", p.display());
+        watch_file(&p, tx.clone(), || Msg::ConfigTouched)
+    });
     {
         let tx = tx.clone();
         ctrlc::set_handler(move || {
@@ -98,6 +100,17 @@ fn main() -> Result<()> {
                     }
                 }
             }
+            Ok(Msg::ConfigTouched) => match config::load() {
+                Ok(new) => {
+                    if new.client_id != cfg.client_id {
+                        discord.disconnect();
+                        discord = Discord::new(new.client_id.clone());
+                    }
+                    cfg = new;
+                    eprintln!("[poe-rpc] конфіг перечитано");
+                }
+                Err(e) => eprintln!("[poe-rpc] {e:#} — лишаю попередній конфіг"),
+            },
             Ok(Msg::LogTouched) | Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => break,
         }
@@ -147,21 +160,27 @@ fn open_log(path: &Path, state: &mut State, tx: &mpsc::Sender<Msg>) -> Option<(T
     state.game_running = running;
     eprintln!("[poe-rpc] лог: {} (відновлено {} подій)", path.display(), replay.len());
 
-    let tx = tx.clone();
+    let watcher = watch_file(path, tx.clone(), || Msg::LogTouched)?;
+    Some((tailer, watcher))
+}
+
+/// Стежить за файлом через inotify (за його текою, бо файл можуть перестворити).
+fn watch_file(path: &Path, tx: mpsc::Sender<Msg>, msg: fn() -> Msg) -> Option<RecommendedWatcher> {
     let file_name = path.file_name().map(|n| n.to_owned());
     let mut watcher = notify::recommended_watcher(move |res: notify::Result<notify::Event>| {
         if let Ok(ev) = res
+            && !ev.kind.is_access()
             && ev.paths.iter().any(|p| p.file_name() == file_name.as_deref())
         {
-            let _ = tx.send(Msg::LogTouched);
+            let _ = tx.send(msg());
         }
     })
     .ok()?;
     let dir = path.parent().unwrap_or(Path::new("."));
     if let Err(e) = watcher.watch(dir, RecursiveMode::NonRecursive) {
-        eprintln!("[poe-rpc] inotify недоступний ({e}), лише опитування раз на {}с", POLL_EVERY.as_secs());
+        eprintln!("[poe-rpc] inotify для {} недоступний ({e})", dir.display());
     }
-    Some((tailer, watcher))
+    Some(watcher)
 }
 
 fn spawn_process_watch(tx: mpsc::Sender<Msg>) {

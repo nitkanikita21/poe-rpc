@@ -15,8 +15,9 @@ use regex::Regex;
 pub enum Event {
     /// Гра (пере)запустилась і почала новий лог-сеанс.
     LogOpened,
-    /// Гра згенерувала зону: внутрішній ID і рівень зони.
-    AreaGenerated { id: String, level: u32 },
+    /// Гра згенерувала зону: внутрішній ID, рівень і сід інстансу
+    /// (той самий сід = той самий інстанс, наприклад повернення порталом).
+    AreaGenerated { id: String, level: u32, seed: u64 },
     /// `[SCENE] Set Source [...]`: перша після генерації — назва зони мовою
     /// клієнта, наступні — відкриті панелі (Атлас, карта акту).
     Scene(String),
@@ -25,6 +26,7 @@ pub enum Event {
     Joined { name: String },
     Left { name: String },
     Afk(bool),
+    TradeAccepted,
 }
 
 /// Подія разом з часом з лога (unix, мілісекунди).
@@ -41,7 +43,7 @@ macro_rules! re {
 }
 
 re!(LINE, r"^(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) \d+ [0-9a-f]+ \[[A-Z]+ Client \d+\] (.*)$");
-re!(GENERATING, r#"^Generating level (\d+) area "([^"]+)""#);
+re!(GENERATING, r#"^Generating level (\d+) area "([^"]+)"(?: with seed (\d+))?"#);
 re!(SCENE, r"^\[SCENE\] Set Source \[(.*)\]$");
 // «: Name (Class) is now level 85» / «: Name (Класс) достигает 85 уровня» /
 // інші мови: ім'я без пробілів, клас у дужках, число рівня десь далі.
@@ -66,7 +68,8 @@ pub fn parse_line(line: &str) -> Option<Stamped> {
 
 fn parse_message(msg: &str) -> Option<Event> {
     if let Some(c) = GENERATING.captures(msg) {
-        return Some(Event::AreaGenerated { id: c[2].to_string(), level: c[1].parse().ok()? });
+        let seed = c.get(3).and_then(|m| m.as_str().parse().ok()).unwrap_or(0);
+        return Some(Event::AreaGenerated { id: c[2].to_string(), level: c[1].parse().ok()?, seed });
     }
     if let Some(c) = SCENE.captures(msg) {
         let s = c[1].trim();
@@ -81,6 +84,9 @@ fn parse_message(msg: &str) -> Option<Event> {
     if let Some(c) = AFK.captures(msg) {
         let on = c.get(1).map(|m| m.as_str() == "ON").or(c.get(2).map(|m| m.as_str() == "включён"));
         return Some(Event::Afk(on?));
+    }
+    if msg == ": Trade accepted." || msg == ": Сделка совершена." {
+        return Some(Event::TradeAccepted);
     }
     if let Some(c) = SLAIN.captures(msg) {
         return Some(Event::Slain { name: c[1].to_string() });
@@ -124,7 +130,7 @@ mod tests {
     fn area_and_scene() {
         assert_eq!(
             ev(&format!(r#"{P}Generating level 77 area "MapDomicile" with seed 2957228694"#)),
-            Some(Event::AreaGenerated { id: "MapDomicile".into(), level: 77 })
+            Some(Event::AreaGenerated { id: "MapDomicile".into(), level: 77, seed: 2957228694 })
         );
         assert_eq!(ev(&format!("{I}[SCENE] Set Source [Domicile]")), Some(Event::Scene("Domicile".into())));
         assert_eq!(ev(&format!("{I}[SCENE] Set Source [(null)]")), None);
@@ -150,6 +156,7 @@ mod tests {
         assert_eq!(ev(&format!("{I}: Вы не можете присоединиться к уже начатому испытанию.")), None);
         assert_eq!(ev(&format!(r#"{I}: Режим "отошёл" включён. Авто-ответ "Игрок отошёл"."#)), Some(Event::Afk(true)));
         assert_eq!(ev(&format!("{I}: AFK mode is now OFF.")), Some(Event::Afk(false)));
+        assert_eq!(ev(&format!("{I}: Сделка совершена.")), Some(Event::TradeAccepted));
     }
 
     #[test]

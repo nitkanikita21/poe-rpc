@@ -31,8 +31,32 @@ cargo install --path .
 systemctl --user enable --now poe-rpc.service   # після копіювання dist/poe-rpc.service у ~/.config/systemd/user/
 ```
 
+## Налаштування
+
 Конфіг створюється при першому запуску: `~/.config/poe-rpc/config.toml`
-(`lang`, `zone_names = game|english`, `timer = zone|session`, `wiki_button`, `log_path`, `client_id`, `assets_url`).
+(повна довідка — в [`config.default.toml`](config.default.toml)). Він **перечитується на льоту**:
+зберіг файл — статус оновився. Якщо в конфігу помилка, у консолі буде повідомлення, а програма працюватиме далі зі старою версією.
+
+Усі поля статусу задаються шаблонами:
+
+```toml
+[presence.default]
+details = "{zone}"
+state   = "{class} · {level} рівень[ · група {party}]"
+large_text = "{zone}[ — {zone_en}][ · ☠ {deaths|смерть|смерті|смертей} за сесію]"
+
+[presence.map]        # перекриває default лише на мапах
+details = "{zone} · рівень {area_level}"
+
+[presence.hideout]
+state = "{class} · {level}[ · {maps_done|мапа|мапи|мап} за сесію]"
+```
+
+- `{змінна}` — понад 30 змінних: зона, персонаж, група, лічильники сесії (смерті, мапи, рівні, угоди), час, AFK.
+- `[ ... ]` — необов'язковий шматок: зникає, якщо значення всередині порожнє або лічильник дорівнює 0.
+- `{n|форма|форми|форм}` — правильна форма слова (1 мапа, 3 мапи, 5 мап); `{n|map|maps}` — англійською.
+- Секції-контексти: `campaign`, `map`, `town`, `hideout`, `other`, `menu`, `atlas`, `panel`, `afk`.
+  Порядок: default → контекст → панель → afk; кожна наступна перекриває лише ті поля, які в ній вказані.
 
 `poe-rpc --force` вважає гру запущеною: так можна перевірити статус без гри.
 
