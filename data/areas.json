@@ -1,0 +1,2706 @@
+{
+"areas": {
+"Abyss_Boss1": {
+"act": 10,
+"img": "abyssal",
+"kind": "other",
+"name": "Lightless Void"
+},
+"Abyss_Boss2": {
+"act": 10,
+"img": "abyssal",
+"kind": "other",
+"name": "Dark Domain"
+},
+"Abyss_Depths1": {
+"act": 2,
+"img": "abyssal",
+"kind": "other",
+"name": "Abyssal Depths"
+},
+"Abyss_Depths2": {
+"act": 2,
+"img": "abyssal",
+"kind": "other",
+"name": "Abyssal Depths"
+},
+"Abyss_Depths3": {
+"act": 2,
+"img": "abyssal",
+"kind": "other",
+"name": "Abyssal Depths"
+},
+"Abyss_Hub": {
+"act": 2,
+"img": "alternate_wellof_souls",
+"kind": "other",
+"name": "The Well of Souls"
+},
+"Abyss_Intro": {
+"act": 2,
+"img": "alternate_wellof_souls",
+"kind": "other",
+"name": "Lightless Passage"
+},
+"Abyss_Pinnacle": {
+"act": 10,
+"img": "alternate_wellof_souls",
+"kind": "map",
+"name": "The Well of Souls"
+},
+"BossRush_Area1": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Boss Rush Area 1"
+},
+"BossRush_Area2": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Boss Rush Area 2"
+},
+"BossRush_Area3": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Boss Rush Area 3"
+},
+"BreachDomain_01": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Twisted Domain"
+},
+"CharacterSelect": {
+"act": 1,
+"img": null,
+"kind": "other",
+"name": "Character Select"
+},
+"ChayulaLeague": {
+"act": 10,
+"img": "breach_hub",
+"kind": "map",
+"name": "Monastery of the Keepers"
+},
+"ChayulaLeague_Tower": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Hive Fortress"
+},
+"ChayulaLeague_TowerBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Hive Colony"
+},
+"Delirium_Act1Town": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Simulacrum of Delusion"
+},
+"Delirium_Act1Town_Quest": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Simulacrum of Delusion"
+},
+"Delirium_Act2Reveal": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Garukhan&#039;s Tomb"
+},
+"Delirium_Act3Town": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sunken Pyramid"
+},
+"Delirium_HungerBoss": {
+"act": 10,
+"img": null,
+"kind": "map",
+"name": "Loathsome Mire"
+},
+"DruidTrailer": {
+"act": 1,
+"img": null,
+"kind": "other",
+"name": "Druid Trailer"
+},
+"EndgameDoodad_BeastGroundZero": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Chained Beast"
+},
+"EndgameDoodad_MeteorCrater": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Fallen Star"
+},
+"ExpeditionLeagueBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Kalguuran Tomb"
+},
+"ExpeditionLogBook_Atoll": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Barren Atoll"
+},
+"ExpeditionLogBook_Basin": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Stagnant Basin"
+},
+"ExpeditionLogBook_Causeway": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "[DNT-UNUSED] Basalt Coast"
+},
+"ExpeditionLogBook_Digsite": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Exhumed Ruins"
+},
+"ExpeditionLogBook_Gully": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sloughed Gully"
+},
+"ExpeditionLogBook_Heath": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Moor of Fallen Skies"
+},
+"ExpeditionLogBook_Peninsula": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Craggy Peninsula"
+},
+"ExpeditionLogBook_Prairie": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Grazed Prairie"
+},
+"ExpeditionLogBook_Reef": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Bleached Shoals"
+},
+"ExpeditionLogBook_Tropical": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Lush Isle"
+},
+"ExpeditionLogBook_Tundra": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Frigid Bluffs"
+},
+"ExpeditionLogBook_Wastes": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Scorched Cay"
+},
+"ExpeditionSubArea_BlackKnightBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Tomb of the Fallen Knight"
+},
+"ExpeditionSubArea_Catacomb": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Derelict Catacombs"
+},
+"ExpeditionSubArea_Cavern": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Smuggler&#039;s Den"
+},
+"ExpeditionSubArea_Fissure": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Stale Crevice"
+},
+"ExpeditionSubArea_Kalguur": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Runic Catacombs"
+},
+"ExpeditionSubArea_Kalguur_Act1": {
+"act": 1,
+"img": "old_forest",
+"kind": "other",
+"name": "Lost Catacombs"
+},
+"ExpeditionSubArea_Kalguur_Act2": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "other",
+"name": "Skull of the Titan"
+},
+"ExpeditionSubArea_Kalguur_Act3": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "Mystic Refuge"
+},
+"ExpeditionSubArea_Kalguur_Act4": {
+"act": 4,
+"img": "act4_trade",
+"kind": "other",
+"name": "Deserted Post"
+},
+"ExpeditionSubArea_Laboratory": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Decayed Laboratory"
+},
+"ExpeditionSubArea_Lair": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Rancid Nest"
+},
+"ExpeditionSubArea_MedvedBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sprawling Jungle"
+},
+"ExpeditionSubArea_OlrothBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Obscure Island"
+},
+"ExpeditionSubArea_Pond": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Famed Pond"
+},
+"ExpeditionSubArea_Precursor": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Ancient Cache"
+},
+"ExpeditionSubArea_Sanctuary": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Tranquil Chamber"
+},
+"ExpeditionSubArea_Shrike": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Rancid Nest"
+},
+"ExpeditionSubArea_Siren": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Hidden Aquifer"
+},
+"ExpeditionSubArea_UhtredBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Secluded Temple"
+},
+"ExpeditionSubArea_Vein": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Gilded Deposit"
+},
+"ExpeditionSubArea_Volcano": {
+"act": 10,
+"img": "atlas",
+"kind": "other",
+"name": "Sulphur Mines"
+},
+"ExpeditionSubArea_VoranaBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Mournful Cliffside"
+},
+"G1_1": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "The Riverbank"
+},
+"G1_10": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Root Hollow"
+},
+"G1_11": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Hunting Grounds"
+},
+"G1_12": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Freythorn"
+},
+"G1_13_1": {
+"act": 1,
+"img": "village",
+"kind": "campaign",
+"name": "Ogham Farmlands"
+},
+"G1_13_2": {
+"act": 1,
+"img": "village",
+"kind": "campaign",
+"name": "Ogham Village"
+},
+"G1_14": {
+"act": 1,
+"img": "village",
+"kind": "campaign",
+"name": "The Manor Ramparts"
+},
+"G1_15": {
+"act": 1,
+"img": "village",
+"kind": "campaign",
+"name": "Ogham Manor"
+},
+"G1_2": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Clearfell"
+},
+"G1_3": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Mud Burrow"
+},
+"G1_4": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "The Grelwood"
+},
+"G1_5": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "The Red Vale"
+},
+"G1_6": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "The Grim Tangle"
+},
+"G1_7": {
+"act": 1,
+"img": "graveyard",
+"kind": "campaign",
+"name": "Cemetery of the Eternals"
+},
+"G1_8": {
+"act": 1,
+"img": "graveyard",
+"kind": "campaign",
+"name": "Mausoleum of the Praetor"
+},
+"G1_9": {
+"act": 1,
+"img": "graveyard",
+"kind": "campaign",
+"name": "Tomb of the Consort"
+},
+"G1_WorldMap": {
+"act": 1,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Act 1"
+},
+"G1_town": {
+"act": 1,
+"img": "old_forest",
+"kind": "town",
+"name": "Clearfell Encampment"
+},
+"G2_1": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Vastiri Outskirts"
+},
+"G2_10_1": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Mawdun Quarry"
+},
+"G2_10_2": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Mawdun Mine"
+},
+"G2_11": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Dreadnought&#039;s Wake"
+},
+"G2_12": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Dreadnought"
+},
+"G2_12_1": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Dreadnought"
+},
+"G2_12_2": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Dreadnought Vanguard"
+},
+"G2_13": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "campaign",
+"name": "Trial of the Sekhemas"
+},
+"G2_2": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Traitor&#039;s Passage"
+},
+"G2_3": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Halani Gates"
+},
+"G2_3a": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Halani Gates"
+},
+"G2_3s": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Halani Gates"
+},
+"G2_4_1": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Keth"
+},
+"G2_4_2": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Lost City"
+},
+"G2_4_3": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Buried Shrines"
+},
+"G2_5_1": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Mastodon Badlands"
+},
+"G2_5_2": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Bone Pits"
+},
+"G2_6": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Valley of the Titans"
+},
+"G2_7": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Titan Grotto"
+},
+"G2_8": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Deshar"
+},
+"G2_8a": {
+"act": 2,
+"img": null,
+"kind": "campaign",
+"name": "Deshar"
+},
+"G2_9_1": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "Path of Mourning"
+},
+"G2_9_2": {
+"act": 2,
+"img": "caravan_landscape",
+"kind": "campaign",
+"name": "The Spires of Deshar"
+},
+"G2_WorldMap": {
+"act": 2,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Act 2"
+},
+"G2_town": {
+"act": 2,
+"img": "caravan",
+"kind": "town",
+"name": "The Ardura Caravan"
+},
+"G3_1": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Sandswept Marsh"
+},
+"G3_10": {
+"act": 3,
+"img": "chaos_temple_trial",
+"kind": "campaign",
+"name": "The Trial of Chaos"
+},
+"G3_10_Airlock": {
+"act": 3,
+"img": "chaos_temple_trial",
+"kind": "campaign",
+"name": "The Temple of Chaos"
+},
+"G3_11": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Apex of Filth"
+},
+"G3_12": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Temple of Kopec"
+},
+"G3_14": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Utzaal"
+},
+"G3_15": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Library of Kamasa"
+},
+"G3_16": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Aggorat"
+},
+"G3_17": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "The Black Chambers"
+},
+"G3_2_1": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Infested Barrens"
+},
+"G3_2_2": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "The Matlan Waterways"
+},
+"G3_3": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Jungle Ruins"
+},
+"G3_4": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "The Venom Crypts"
+},
+"G3_5": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Chimeral Wetlands"
+},
+"G3_6_1": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Jiquani&#039;s Machinarium"
+},
+"G3_6_2": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "Jiquani&#039;s Sanctum"
+},
+"G3_7": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "The Azak Bog"
+},
+"G3_8": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "The Drowned City"
+},
+"G3_9": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "campaign",
+"name": "The Molten Vault"
+},
+"G3_WorldMap": {
+"act": 3,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Act 3"
+},
+"G3_town": {
+"act": 3,
+"img": "act3_sacrifice",
+"kind": "town",
+"name": "Ziggurat Encampment"
+},
+"G4_10": {
+"act": 4,
+"img": "act4_sailing",
+"kind": "campaign",
+"name": "The Excavation"
+},
+"G4_11_1a": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Ngakanu"
+},
+"G4_11_1b": {
+"act": 4,
+"img": "act4_sailing",
+"kind": "campaign",
+"name": "Ngakanu"
+},
+"G4_11_2": {
+"act": 4,
+"img": "act4_sailing",
+"kind": "campaign",
+"name": "Heart of the Tribe"
+},
+"G4_12": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "[DNT-UNUSED] Precursor Forge"
+},
+"G4_13": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Plunder&#039;s Point"
+},
+"G4_14": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Brinerot Cove"
+},
+"G4_1_1": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Isle of Kin"
+},
+"G4_1_2": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Volcanic Warrens"
+},
+"G4_2_1": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Kedge Bay"
+},
+"G4_2_2": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Journey&#039;s End"
+},
+"G4_3_1": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Whakapanu Island"
+},
+"G4_3_2": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Singing Caverns"
+},
+"G4_4_1": {
+"act": 4,
+"img": "act4_sailing",
+"kind": "campaign",
+"name": "Eye of Hinekora"
+},
+"G4_4_2": {
+"act": 4,
+"img": "act4_sailing",
+"kind": "campaign",
+"name": "Halls of the Dead"
+},
+"G4_4_3": {
+"act": 4,
+"img": "act4_sailing",
+"kind": "campaign",
+"name": "Trial of the Ancestors"
+},
+"G4_5_1": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Abandoned Prison"
+},
+"G4_5_2": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Solitary Confinement"
+},
+"G4_6": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "[DNT-UNUSED] Vahi Loa"
+},
+"G4_7": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Shrike Island"
+},
+"G4_8a": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Arastas"
+},
+"G4_8b": {
+"act": 4,
+"img": "act4_sailing",
+"kind": "campaign",
+"name": "Arastas"
+},
+"G4_9_": {
+"act": 4,
+"img": "act4_trade",
+"kind": "campaign",
+"name": "Isle of Decay"
+},
+"G4_WorldMap": {
+"act": 4,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Act 4"
+},
+"G4_town": {
+"act": 4,
+"img": "act4_trade",
+"kind": "town",
+"name": "Kingsmarch"
+},
+"G5_1": {
+"act": 5,
+"img": "plaza",
+"kind": "campaign",
+"name": "Oriath Harbour"
+},
+"G5_town": {
+"act": 5,
+"img": "act5",
+"kind": "town",
+"name": "The Hideaway"
+},
+"G6_WorldMap": {
+"act": 6,
+"img": "old_forest",
+"kind": "campaign",
+"name": "Interlude"
+},
+"G_Endgame_Town": {
+"act": 10,
+"img": "atlas",
+"kind": "town",
+"name": "The Ziggurat Refuge"
+},
+"G_login": {
+"act": 1,
+"img": "old_forest",
+"kind": "town",
+"name": "Login Scene"
+},
+"GuildHideout__": {
+"act": 1,
+"img": null,
+"kind": "other",
+"name": "Your Guild Hideout"
+},
+"HideoutArcaneIsle": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Arcane Isle Hideout"
+},
+"HideoutArenaBlackStar_": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Polaric Hideout"
+},
+"HideoutArenaEaterOfWorlds": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Tangled Hideout"
+},
+"HideoutArenaElder": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Void Hideout"
+},
+"HideoutArenaGraveyardTrio": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Entombed Hideout"
+},
+"HideoutArenaIncursion": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Red Queen&#039;s Chambers Hideout"
+},
+"HideoutArenaInfiniteHunger": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Seething Hideout"
+},
+"HideoutArenaKulemak": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Black Cathedral Hideout"
+},
+"HideoutArenaMaven": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Crucible Hideout"
+},
+"HideoutArenaSearingExarch": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Searing Hideout"
+},
+"HideoutAtziriArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Corrupted Hideout"
+},
+"HideoutAzuriteCave": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Azurite Cavern Hideout"
+},
+"HideoutBeaconOfSalvation": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Beacon of Salvation Hideout"
+},
+"HideoutBlankAbyss": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Infinite Abyss Hideout"
+},
+"HideoutBlankBlack": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Black Void Hideout"
+},
+"HideoutBlankCity": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Urban Sprawl Hideout"
+},
+"HideoutBlankClouds": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Boundless Skies Hideout"
+},
+"HideoutBlankCrypt": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Mausoleum Hideout"
+},
+"HideoutBlankDesert": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Endless Sands Hideout"
+},
+"HideoutBlankDesert2": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Vastiri Plains Hideout"
+},
+"HideoutBlankDirt": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Eternal Wasteland Hideout"
+},
+"HideoutBlankGrass": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Vast Plains Hideout"
+},
+"HideoutBlankJungle": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Jungle Clearing Hideout"
+},
+"HideoutBlankMountain": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Alpine Plateau Hideout"
+},
+"HideoutBlankSea": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "All at Sea Hideout"
+},
+"HideoutBlankSnow": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Glacial Expanse Hideout"
+},
+"HideoutBlankUrban": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Civic Square Hideout"
+},
+"HideoutBlankVolcanicCave": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Volcanic Cave Hideout"
+},
+"HideoutCanal": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Canal Hideout"
+},
+"HideoutCanopy": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Canopy Hideout"
+},
+"HideoutCave": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Submerged Hideout"
+},
+"HideoutChaos": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Chaos Hideout"
+},
+"HideoutChiyouSpring": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Chiyou Hideout"
+},
+"HideoutColossalTitan": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Titan Apex Hideout"
+},
+"HideoutCosmicAtlas": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Atlas Hideout"
+},
+"HideoutDaressoArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Champion&#039;s Hideout"
+},
+"HideoutDark": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Ghost-lit Graveyard Hideout"
+},
+"HideoutDarkwood": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Darkwood Hideout"
+},
+"HideoutDominusArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Indomitable Hideout"
+},
+"HideoutDoomguard": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Doomguard Hideout"
+},
+"HideoutDreadnought": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "The Dreadnought Hideout"
+},
+"HideoutFarmlands": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Farmlands Hideout"
+},
+"HideoutFelled": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Felled Hideout"
+},
+"HideoutGrinding": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Grinding Hideout"
+},
+"HideoutHasina": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Tavern Hideout"
+},
+"HideoutHourglass": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Hourglass Hideout"
+},
+"HideoutHumanoidPet": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Humanoid Pet Hideout"
+},
+"HideoutInnocenceArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Innocent Hideout"
+},
+"HideoutKaomArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Furious Hideout"
+},
+"HideoutKitavaArenaAct10": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Ravenous Hideout"
+},
+"HideoutLight": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Timekeeper&#039;s Hideout"
+},
+"HideoutLimestone": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Limestone Hideout"
+},
+"HideoutLunarisSolarisArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Eclipsed Hideout"
+},
+"HideoutMonolith": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Monolith Hideout"
+},
+"HideoutOlrothArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Ancestral Hideout"
+},
+"HideoutPietyArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Morbid Hideout"
+},
+"HideoutPillarsOfArun": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Towering Hideout"
+},
+"HideoutPrison": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Prison Hideout"
+},
+"HideoutRacetrack": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Vastiri Racecourse Hideout"
+},
+"HideoutRitualLeague": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Ritualist&#039;s Hideout"
+},
+"HideoutSacrifice": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Sacrificial Apex Hideout"
+},
+"HideoutShaperArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Shaped Hideout"
+},
+"HideoutShipgraveyard": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Shipwreck Hideout"
+},
+"HideoutShipwreck": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Kraken&#039;s Cove Hideout"
+},
+"HideoutShoreline": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Shoreline Hideout"
+},
+"HideoutShrine": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Shrine Hideout"
+},
+"HideoutSpace": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Celestial Nebula Hideout"
+},
+"HideoutSummit": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Plateau of the Gods Hideout"
+},
+"HideoutSunkenPalace": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Sunken Palace Hideout"
+},
+"HideoutSunspire": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Sunspire Hideout"
+},
+"HideoutSynthesisHub": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Synthesis Hideout"
+},
+"HideoutTencentApocalypse": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Cataclysmic Hideout"
+},
+"HideoutThaumaturgy": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Thaumaturgical Hideout"
+},
+"HideoutTranscendent": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Transcendent Hideout"
+},
+"HideoutTwisted": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Twisted Hideout"
+},
+"HideoutVampireManor": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Bloodreaver Manor Hideout"
+},
+"HideoutVerdant": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Overgrown Apex Hideout"
+},
+"HideoutVeritaniaArena": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Redeemer&#039;s Hideout"
+},
+"HideoutYaochi": {
+"act": 1,
+"img": "atlas",
+"kind": "hideout",
+"name": "Yaochi Hideout"
+},
+"IncursionHub": {
+"act": 3,
+"img": "atziri",
+"kind": "other",
+"name": "Vaal Ruins"
+},
+"IncursionHubEndgame": {
+"act": 10,
+"img": "atziri",
+"kind": "map",
+"name": "Vaal Ruins"
+},
+"IncursionTemple": {
+"act": 3,
+"img": "atziri",
+"kind": "other",
+"name": "Atziri&#039;s Temple"
+},
+"IncursionTemplePresent": {
+"act": 1,
+"img": "atziri",
+"kind": "other",
+"name": "Lost Temple"
+},
+"KaruiBossShowcase": {
+"act": 4,
+"img": null,
+"kind": "other",
+"name": "Karui Boss Showcase"
+},
+"KaruiShowcase": {
+"act": 4,
+"img": null,
+"kind": "other",
+"name": "Heart of the Tribe"
+},
+"KaruiWakaHouruaShowcase": {
+"act": 4,
+"img": null,
+"kind": "other",
+"name": "[DNT-UNUSED] Karui Waka Hourua"
+},
+"MapAlpineRidge": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Alpine Ridge"
+},
+"MapAridPlains": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Arid Plains"
+},
+"MapArroyo": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Arroyo"
+},
+"MapAugury": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Augury"
+},
+"MapAzmerianRanges": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Azmerian Ranges"
+},
+"MapBackwash": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Backwash"
+},
+"MapBastille": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Bastille"
+},
+"MapBastion": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Bastion"
+},
+"MapBazaar": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Bazaar"
+},
+"MapBloodwood": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Bloodwood"
+},
+"MapBloomingField": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Blooming Field"
+},
+"MapBluff": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Bluff"
+},
+"MapBoulevard": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Boulevard"
+},
+"MapBurialBog": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Burial Bog"
+},
+"MapCaldera": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Caldera"
+},
+"MapCanyon": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Canyon"
+},
+"MapCavernCity": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sacred Reservoir"
+},
+"MapCenotes": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Cenotes"
+},
+"MapChannel": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Channel"
+},
+"MapChasm": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Chasm"
+},
+"MapCliffside": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Cliffside"
+},
+"MapCrag": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Crag"
+},
+"MapCreek": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Creek"
+},
+"MapCrimsonShores": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Crimson Shores"
+},
+"MapCrypt": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Crypt"
+},
+"MapDecay": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Decay"
+},
+"MapDeforestation": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Deforestation"
+},
+"MapDerelictMansion": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Derelict Mansion"
+},
+"MapDeserted": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Deserted"
+},
+"MapDryPassage": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Dry Passage"
+},
+"MapEpitaph": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Epitaph"
+},
+"MapExcavation": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Digsite"
+},
+"MapFlotsam": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Flotsam"
+},
+"MapForge": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Forge"
+},
+"MapFortress": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Fortress"
+},
+"MapFrozenFalls": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Frozen Falls"
+},
+"MapGeode": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Geode"
+},
+"MapGreenhouse": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Greenhouse"
+},
+"MapGrimhaven": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Grimhaven"
+},
+"MapHeadland": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Headland"
+},
+"MapHiddenGrotto": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Hidden Grotto"
+},
+"MapHideoutCanal_Claimable": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Canal Hideout"
+},
+"MapHideoutFarmlands_Claimable": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Farmlands Hideout"
+},
+"MapHideoutFelled_Claimable": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Felled Hideout"
+},
+"MapHideoutLimestone_Claimable": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Limestone Hideout"
+},
+"MapHideoutPrison_Claimable": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Prison Hideout"
+},
+"MapHideoutShoreline_Claimable": {
+"act": 4,
+"img": "act4_trade",
+"kind": "other",
+"name": "Shoreline Hideout"
+},
+"MapHideoutShrine_Claimable": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Shrine Hideout"
+},
+"MapHive": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Hive"
+},
+"MapIceCave": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Ice Cave"
+},
+"MapInferno": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Inferno"
+},
+"MapKarst": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Karst"
+},
+"MapLeaguePortal": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Realmgate"
+},
+"MapLoftySummit": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Lofty Summit"
+},
+"MapLostTowers": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Lost Towers"
+},
+"MapMarrow": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Marrow"
+},
+"MapMesa": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Mesa"
+},
+"MapMezzanine": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Decay"
+},
+"MapMineshaft": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Mineshaft"
+},
+"MapMire": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Mire"
+},
+"MapMonument": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Monument"
+},
+"MapMortuary": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Mortuary"
+},
+"MapMothersoul_Female": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Matriarch Halls"
+},
+"MapMothersoul_Female_Quest": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Matriarch Halls"
+},
+"MapMothersoul_Male": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Patriarch Halls"
+},
+"MapMothersoul_Male_Quest": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Patriarch Halls"
+},
+"MapNecropolis": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Necropolis"
+},
+"MapOasis": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Oasis"
+},
+"MapOrbalasCrossing": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Orbala&#039;s Crossing"
+},
+"MapOrnateChambers": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Ornate Chambers"
+},
+"MapOutlands": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Outlands"
+},
+"MapOvergrown": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Overgrown"
+},
+"MapPenitentiary": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Penitentiary"
+},
+"MapPerch": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Perch"
+},
+"MapPit": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Pit"
+},
+"MapPlantation": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Plantation"
+},
+"MapPort": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Port"
+},
+"MapPrecipice": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precipice"
+},
+"MapPrecursorTower": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Tower"
+},
+"MapPrecursorTowerDesert": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Tower"
+},
+"MapPrecursorTowerForest": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Tower"
+},
+"MapPrecursorTowerGrass": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Tower"
+},
+"MapPrecursorTowerMountain": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Tower"
+},
+"MapPrecursorTowerSwamp": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Tower"
+},
+"MapQimar": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Qimar"
+},
+"MapRavine": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Ravine"
+},
+"MapRazedFields": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Razed Fields"
+},
+"MapRefuge": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Refuge"
+},
+"MapReservoir": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Reservoir"
+},
+"MapRiverhold": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Riverhold"
+},
+"MapRiverside": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Riverside"
+},
+"MapRockpools": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Rockpools"
+},
+"MapRugosa": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Rugosa"
+},
+"MapRupture": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Rupture"
+},
+"MapRustbowl": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Rustbowl"
+},
+"MapSanctuary": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sanctuary"
+},
+"MapSandspit": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sandspit"
+},
+"MapSavanna": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Savannah"
+},
+"MapSeepage": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Seepage"
+},
+"MapSevenWaters": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Confluence"
+},
+"MapSinkhole": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sinkhole"
+},
+"MapSinterRift": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sinter Rift"
+},
+"MapSlash": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Slash"
+},
+"MapSlick": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Slick"
+},
+"MapSnowfall": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Snowfall"
+},
+"MapSpiderJungle": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Spider Jungle"
+},
+"MapSpiderWoods": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Spider Woods"
+},
+"MapSpring_": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Spring"
+},
+"MapSteamingSprings": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Steaming Springs"
+},
+"MapSteppe": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Steppe"
+},
+"MapStronghold": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Stronghold"
+},
+"MapSulphuricCaverns": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sulphuric Caverns"
+},
+"MapSump": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sump"
+},
+"MapSunTemple": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sun Temple"
+},
+"MapSwampTower": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sinking Spire"
+},
+"MapSwarm": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Swarm"
+},
+"MapTerrace": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Terrace"
+},
+"MapTidalCaverns": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "[DNT-Unused] Tidal Caverns"
+},
+"MapTrenches": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Trenches"
+},
+"MapUberBoss_CopperCitadel": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Copper Citadel"
+},
+"MapUberBoss_CopperCitadel_Quest": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Copper Citadel"
+},
+"MapUberBoss_Delirium": {
+"act": 10,
+"img": "delirium_hub",
+"kind": "map",
+"name": "The Withered Willow"
+},
+"MapUberBoss_Divinity": {
+"act": 10,
+"img": null,
+"kind": "map",
+"name": "The Origin Tower"
+},
+"MapUberBoss_FallenStar": {
+"act": 10,
+"img": null,
+"kind": "map",
+"name": "Ruins of Kingsmarch"
+},
+"MapUberBoss_IronCitadel": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Iron Citadel"
+},
+"MapUberBoss_IronCitadel_Quest": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Western Enigma Chamber"
+},
+"MapUberBoss_JadeCitadel": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Jade Isles"
+},
+"MapUberBoss_Monolith": {
+"act": 10,
+"img": null,
+"kind": "map",
+"name": "The Burning Monolith"
+},
+"MapUberBoss_Ritual": {
+"act": 10,
+"img": "ritual_hub",
+"kind": "map",
+"name": "Caer Tarth"
+},
+"MapUberBoss_StoneCitadel": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Stone Citadel"
+},
+"MapUberBoss_StoneCitadel_Quest": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Eastern Enigma Chamber"
+},
+"MapUniqueCastaway": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Castaway"
+},
+"MapUniqueFreight_": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Freight"
+},
+"MapUniqueInitialTower": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Tower"
+},
+"MapUniqueLake": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Fractured Lake"
+},
+"MapUniqueMegalith": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Ezomyte Megaliths"
+},
+"MapUniqueMerchant01_Chimeral": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Merchant&#039;s Campsite"
+},
+"MapUniqueMerchant01_Oasis": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Jado&#039;s Campsite"
+},
+"MapUniqueMerchant01_Sandswept": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Merchant&#039;s Campsite"
+},
+"MapUniqueMerchant02_Crimson": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Merchant&#039;s Campsite"
+},
+"MapUniqueMerchant02_Farmland": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Merchant&#039;s Campsite"
+},
+"MapUniqueMerchant02_Riverbank": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Merchant&#039;s Campsite"
+},
+"MapUniqueMerchant03_Beach": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Moment of Zen"
+},
+"MapUniqueMerchant03_Raft": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Moment of Zen"
+},
+"MapUniqueMerchant03_Tropical": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Moment of Zen"
+},
+"MapUniqueMerchant04_PirateShip": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Voyage"
+},
+"MapUniqueReactor_01": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Western Gateway"
+},
+"MapUniqueReactor_02": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Ancient Gateway"
+},
+"MapUniqueReactor_03": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Eastern Gateway"
+},
+"MapUniqueReactor_04": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Site of the Chosen"
+},
+"MapUniqueSelenite": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Silent Cave"
+},
+"MapUniqueUntaintedParadise": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Untainted Paradise"
+},
+"MapUniqueVault": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Vaults of Kamasa"
+},
+"MapUniqueWildwood": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Viridian Wildwood"
+},
+"MapVaalCity": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Vaal City"
+},
+"MapVaalFactory": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Assembly"
+},
+"MapVaalFoundry": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Molten Vault"
+},
+"MapVaalOutskirts": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Vaal Outskirts"
+},
+"MapVaalVault": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Sealed Vault"
+},
+"MapVaalVillage": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Vaal Village"
+},
+"MapVoidReliquary": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "The Reliquary Vault"
+},
+"MapWaywardIsle": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Wayward Isle"
+},
+"MapWetlands": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Wetlands"
+},
+"MapWillow": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Willow"
+},
+"MapWoodland": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Woodland"
+},
+"Map_HildaCampsite": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Hilda&#039;s Campsite"
+},
+"NULL": {
+"act": 1,
+"img": null,
+"kind": "other",
+"name": "NULL"
+},
+"P1_1": {
+"act": 6,
+"img": "village",
+"kind": "other",
+"name": "Scorched Farmlands"
+},
+"P1_2": {
+"act": 6,
+"img": "old_forest",
+"kind": "other",
+"name": "Stones of Serle"
+},
+"P1_3": {
+"act": 6,
+"img": "old_forest",
+"kind": "other",
+"name": "The Blackwood"
+},
+"P1_4": {
+"act": 6,
+"img": "graveyard",
+"kind": "other",
+"name": "Holten"
+},
+"P1_5": {
+"act": 6,
+"img": "village",
+"kind": "other",
+"name": "Wolvenhold"
+},
+"P1_6": {
+"act": 6,
+"img": "village",
+"kind": "other",
+"name": "Holten Estate"
+},
+"P1_Town": {
+"act": 6,
+"img": "village",
+"kind": "town",
+"name": "The Refuge"
+},
+"P2_1": {
+"act": 6,
+"img": "caravan_landscape",
+"kind": "other",
+"name": "The Khari Crossing"
+},
+"P2_2": {
+"act": 6,
+"img": "caravan_landscape",
+"kind": "other",
+"name": "Pools of Khatal"
+},
+"P2_3": {
+"act": 6,
+"img": "caravan_landscape",
+"kind": "other",
+"name": "Sel Khari Sanctuary"
+},
+"P2_5": {
+"act": 6,
+"img": "caravan_landscape",
+"kind": "other",
+"name": "The Galai Gates"
+},
+"P2_6": {
+"act": 6,
+"img": "caravan_landscape",
+"kind": "other",
+"name": "Qimah"
+},
+"P2_7": {
+"act": 6,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Qimah Reservoir"
+},
+"P2_Town": {
+"act": 6,
+"img": "caravan",
+"kind": "town",
+"name": "The Khari Bazaar"
+},
+"P3_1": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "Ashen Forest"
+},
+"P3_2": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "Kriar Village"
+},
+"P3_3": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "Glacial Tarn"
+},
+"P3_4": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "Howling Caves"
+},
+"P3_5": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "Kriar Peaks"
+},
+"P3_6": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "Etched Ravine"
+},
+"P3_7": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "other",
+"name": "The Cuachic Vault"
+},
+"P3_Town": {
+"act": 6,
+"img": "act3_sacrifice",
+"kind": "town",
+"name": "The Glade"
+},
+"PersonalHideout": {
+"act": 1,
+"img": null,
+"kind": "other",
+"name": "Your Hideout"
+},
+"PrecursorVault": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Precursor Vault"
+},
+"RitualLeagueBoss": {
+"act": 10,
+"img": "atlas",
+"kind": "map",
+"name": "Crux of Nothingness"
+},
+"Sanctum_1": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_1_Foyer_1": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_1_Foyer_2": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_1_Foyer_3": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_2": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_2_Foyer_1": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_2_Foyer_2": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_2_Foyer_3": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_3": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_3_Foyer_1": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_3_Foyer_2": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_3_Foyer_3": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_4": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_4_Foyer_1": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_4_Foyer_2": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"Sanctum_4_Foyer_3": {
+"act": 2,
+"img": "trialof_sekhemas",
+"kind": "other",
+"name": "Trial of the Sekhemas"
+},
+"TN_WorldMap": {
+"act": 10,
+"img": "old_forest",
+"kind": "other",
+"name": "Atlas"
+}
+},
+"prefix_img": {
+"G1": "old_forest",
+"G2": "caravan_landscape",
+"G3": "act3_sacrifice",
+"G4": "act4_trade",
+"G5": "plaza",
+"G6": "old_forest"
+}
+}

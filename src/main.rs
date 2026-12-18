@@ -1,0 +1,213 @@
+//! poe-rpc — Discord Rich Presence для Path of Exile 2.
+//!
+//! Читає `Client.txt` гри (зона, рівень, клас, смерті, пати, AFK) і показує це
+//! у статусі Discord з артами зон і портретами асцендантів.
+
+mod config;
+mod data;
+mod discord;
+mod game;
+mod parse;
+mod presence;
+mod state;
+mod tail;
+
+use std::path::{Path, PathBuf};
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
+
+use anyhow::Result;
+use notify::{RecommendedWatcher, RecursiveMode, Watcher};
+
+use discord::{Discord, Outcome};
+use state::{Character, State};
+use tail::Tailer;
+
+/// Страховочне опитування лога на випадок, якщо inotify щось пропустить.
+const POLL_EVERY: Duration = Duration::from_secs(2);
+const PROC_EVERY: Duration = Duration::from_secs(3);
+
+enum Msg {
+    LogTouched,
+    /// `None` — гра не запущена; `Some(dir)` — запущена (тека, якщо відома).
+    Game(Option<Option<PathBuf>>),
+    Quit,
+}
+
+fn main() -> Result<()> {
+    let cfg = config::load()?;
+    if let Some(p) = config::config_path() {
+        eprintln!("[poe-rpc] конфіг: {}", p.display());
+    }
+
+    let (tx, rx) = mpsc::channel::<Msg>();
+    {
+        let tx = tx.clone();
+        ctrlc::set_handler(move || {
+            let _ = tx.send(Msg::Quit);
+        })?;
+    }
+    let force = std::env::args().any(|a| a == "--force");
+    if force {
+        // Для перевірки без гри: вважаємо, що гра запущена.
+        let _ = tx.send(Msg::Game(Some(None)));
+    } else {
+        spawn_process_watch(tx.clone());
+    }
+
+    let mut state = State { me: load_character(), ..State::default() };
+    let mut log: Option<(Tailer, RecommendedWatcher)> = None;
+    let mut game_dir: Option<PathBuf> = None;
+
+    let initial_log = cfg.log_path.clone().or_else(|| game::candidate_logs().into_iter().next());
+    if let Some(p) = initial_log {
+        log = open_log(&p, &mut state, &tx);
+    } else {
+        eprintln!("[poe-rpc] Client.txt поки не знайдено — чекаю на запуск гри");
+    }
+
+    let mut discord = Discord::new(cfg.client_id.clone());
+    let mut retry_at: Option<Instant> = None;
+    let mut last_shown = String::new();
+    let mut saved_me = state.me.clone();
+
+    loop {
+        let wait = retry_at.map_or(POLL_EVERY, |t| t.saturating_duration_since(Instant::now()).min(POLL_EVERY));
+        match rx.recv_timeout(wait) {
+            Ok(Msg::Quit) => break,
+            Ok(Msg::Game(g)) => {
+                let running = g.is_some();
+                if running != state.game_running {
+                    eprintln!("[poe-rpc] гра {}", if running { "запущена" } else { "закрита" });
+                }
+                state.game_running = running;
+                if let Some(Some(dir)) = g
+                    && cfg.log_path.is_none()
+                    && game_dir.as_ref() != Some(&dir)
+                {
+                    let p = dir.join("logs").join("Client.txt");
+                    if log.as_ref().is_none_or(|(t, _)| t.path() != p) {
+                        log = open_log(&p, &mut state, &tx);
+                    }
+                    game_dir = Some(dir);
+                }
+                if running && log.is_none() {
+                    // Гра запущена, але тека невідома — пробуємо ще раз автопошук.
+                    if let Some(p) = game::candidate_logs().into_iter().next() {
+                        log = open_log(&p, &mut state, &tx);
+                    }
+                }
+            }
+            Ok(Msg::LogTouched) | Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+
+        if let Some((tailer, _)) = &mut log {
+            for ev in tailer.poll() {
+                state.apply(&ev);
+            }
+        }
+        if state.me != saved_me {
+            save_character(state.me.as_ref());
+            saved_me = state.me.clone();
+        }
+
+        let activity = presence::build(&state, &cfg);
+        match discord.show(activity.as_ref()) {
+            Outcome::Done => {
+                retry_at = None;
+                let shown = describe(activity.as_ref());
+                if shown != last_shown {
+                    if !shown.is_empty() {
+                        eprintln!("[статус] {shown}");
+                    }
+                    last_shown = shown;
+                }
+            }
+            Outcome::RetryAt(t) => retry_at = Some(t),
+        }
+    }
+
+    discord.disconnect();
+    Ok(())
+}
+
+fn open_log(path: &Path, state: &mut State, tx: &mpsc::Sender<Msg>) -> Option<(Tailer, RecommendedWatcher)> {
+    let (tailer, replay) = match Tailer::open(path) {
+        Ok(v) => v,
+        Err(e) => {
+            eprintln!("[poe-rpc] не відкрився {}: {e}", path.display());
+            return None;
+        }
+    };
+    let running = state.game_running;
+    for ev in &replay {
+        state.apply(ev);
+    }
+    state.game_running = running;
+    eprintln!("[poe-rpc] лог: {} (відновлено {} подій)", path.display(), replay.len());
+
+    let tx = tx.clone();
+    let file_name = path.file_name().map(|n| n.to_owned());
+    let mut watcher = notify::recommended_watcher(move |res: notify::Result<notify::Event>| {
+        if let Ok(ev) = res
+            && ev.paths.iter().any(|p| p.file_name() == file_name.as_deref())
+        {
+            let _ = tx.send(Msg::LogTouched);
+        }
+    })
+    .ok()?;
+    let dir = path.parent().unwrap_or(Path::new("."));
+    if let Err(e) = watcher.watch(dir, RecursiveMode::NonRecursive) {
+        eprintln!("[poe-rpc] inotify недоступний ({e}), лише опитування раз на {}с", POLL_EVERY.as_secs());
+    }
+    Some((tailer, watcher))
+}
+
+fn spawn_process_watch(tx: mpsc::Sender<Msg>) {
+    std::thread::spawn(move || {
+        let Some(mut watch) = game::ProcessWatch::new() else {
+            eprintln!("[poe-rpc] не можу читати список процесів — вважаю, що гра запущена");
+            let _ = tx.send(Msg::Game(Some(None)));
+            return;
+        };
+        let mut last: Option<Option<Option<PathBuf>>> = None;
+        loop {
+            let now = watch.find();
+            if last.as_ref() != Some(&now) {
+                if tx.send(Msg::Game(now.clone())).is_err() {
+                    return;
+                }
+                last = Some(now);
+            }
+            std::thread::sleep(PROC_EVERY);
+        }
+    });
+}
+
+fn describe(a: Option<&discord_rich_presence::activity::Activity<'static>>) -> String {
+    let Some(a) = a else { return String::new() };
+    let v = serde_json::to_value(a).unwrap_or_default();
+    let s = |k: &str| v.get(k).and_then(|x| x.as_str()).unwrap_or("").to_string();
+    let party = v.pointer("/party/size").map(|p| format!(" {p}")).unwrap_or_default();
+    format!("{} | {}{party}", s("details"), s("state"))
+}
+
+fn character_cache() -> Option<PathBuf> {
+    config::cache_dir().map(|d| d.join("character.json"))
+}
+
+fn load_character() -> Option<Character> {
+    let text = std::fs::read_to_string(character_cache()?).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+fn save_character(c: Option<&Character>) {
+    let (Some(path), Some(c)) = (character_cache(), c) else { return };
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir).ok();
+    }
+    if let Ok(json) = serde_json::to_string(c) {
+        std::fs::write(path, json).ok();
+    }
+}
