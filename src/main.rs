@@ -57,7 +57,11 @@ fn main() -> Result<()> {
         spawn_process_watch(tx.clone());
     }
 
-    let mut state = State { me: load_character(), ..State::default() };
+    let mut state = State::default();
+    state.set_pinned(cfg.character.clone());
+    if let Some(c) = load_character() {
+        state.remember(c);
+    }
     let mut log: Option<(Tailer, RecommendedWatcher)> = None;
     let mut game_dir: Option<PathBuf> = None;
 
@@ -71,7 +75,7 @@ fn main() -> Result<()> {
     let mut discord = Discord::new(cfg.client_id.clone());
     let mut retry_at: Option<Instant> = None;
     let mut last_shown = String::new();
-    let mut saved_me = state.me.clone();
+    let mut saved_me = None; // перший прохід завжди оновить кеш
 
     loop {
         let wait = retry_at.map_or(POLL_EVERY, |t| t.saturating_duration_since(Instant::now()).min(POLL_EVERY));
@@ -107,6 +111,7 @@ fn main() -> Result<()> {
                         discord = Discord::new(new.client_id.clone());
                     }
                     cfg = new;
+                    state.set_pinned(cfg.character.clone());
                     eprintln!("[poe-rpc] конфіг перечитано");
                 }
                 Err(e) => eprintln!("[poe-rpc] {e:#} — лишаю попередній конфіг"),

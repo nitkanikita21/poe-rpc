@@ -75,6 +75,7 @@ struct RawConfig {
     client_id: Option<String>,
     assets_url: Option<String>,
     log_path: Option<PathBuf>,
+    character: Option<String>,
     #[serde(default)]
     presence: Presence,
 }
@@ -84,6 +85,8 @@ pub struct Config {
     pub client_id: String,
     pub assets_url: String,
     pub log_path: Option<PathBuf>,
+    /// Ім'я свого персонажа; `None` — визначати з лога.
+    pub character: Option<String>,
     pub presence: Presence,
 }
 
@@ -101,6 +104,7 @@ fn parse(text: &str, defaults: Option<&Config>) -> Result<Config> {
             client_id: raw.client_id.context("client_id")?,
             assets_url: raw.assets_url.context("assets_url")?,
             log_path: raw.log_path,
+            character: raw.character,
             presence: raw.presence,
         });
     };
@@ -123,6 +127,7 @@ fn parse(text: &str, defaults: Option<&Config>) -> Result<Config> {
         client_id: raw.client_id.unwrap_or_else(|| d.client_id.clone()),
         assets_url: raw.assets_url.unwrap_or_else(|| d.assets_url.clone()),
         log_path: raw.log_path,
+        character: raw.character.filter(|c| !c.trim().is_empty()),
         presence,
     })
 }
