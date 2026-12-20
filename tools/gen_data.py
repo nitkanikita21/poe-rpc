@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Генерує data/areas.json і data/classes.json, які вшиваються в бінарник.
+"""Generates data/areas.json and data/classes.json, which are embedded in the binary.
 
-Вхід:
-  data/wiki_areas.json      — дамп cargo-таблиці `areas` з poe2wiki.net
-  data/class_names_raw.json — назви класів усіма мовами клієнта (з poe2db.tw)
-  data/zone_art.json        — окремі арти конкретних зон (від tools/fetch_art.py)
-  assets/zones/*.jpg        — квадратні арти зон
+Inputs:
+  data/wiki_areas.json      — dump of the `areas` cargo table from poe2wiki.net
+  data/class_names_raw.json — class names in every client language (from poe2db.tw)
+  data/zone_art.json        — per-area art (from tools/fetch_art.py)
+  assets/zones/*.jpg        — square area art
 
-Запуск: python3 -I tools/gen_data.py  (з кореня репо)
+Run: python3 -I tools/gen_data.py  (from the repo root)
 """
 import json
 import re
@@ -60,19 +60,19 @@ def main() -> None:
         m = re.match(r"^(G\d+)_", aid)
         if m and img:
             by_prefix.setdefault(m.group(1), Counter())[img] += 1
-        # Окремий арт зони — поверх загального екрана завантаження.
+        # Per-area art takes priority over the generic loading screen.
         if zone_art.get(aid) in have:
             areas[aid]["img"] = zone_art[aid]
 
-    # Найчастіший арт для кожного префікса акту (G1_, G2_, …) — фолбек для
-    # нових зон, яких ще нема у вікі.
+    # Most common art for each act prefix (G1_, G2_, …) — a fallback for
+    # new areas that are not on the wiki yet.
     prefix_img = {p: c.most_common(1)[0][0] for p, c in sorted(by_prefix.items())}
 
     out = {"areas": areas, "prefix_img": prefix_img}
     (DATA / "areas.json").write_text(json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True))
 
     raw = json.loads((DATA / "class_names_raw.json").read_text())
-    # локалізована назва (у будь-якій мові) -> slug картинки
+    # localized name (any language) -> image slug
     names = {}
     for slug, langs in raw.items():
         key = slug.lower()

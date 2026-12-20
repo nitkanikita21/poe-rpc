@@ -3,18 +3,18 @@ use std::path::PathBuf;
 use anyhow::{Context, Result};
 use serde::Deserialize;
 
-/// Конфіг за замовчуванням — водночас документація. Із нього ж беруться
-/// дефолти для полів, яких нема у файлі користувача.
+/// The default config doubles as documentation. It also provides defaults
+/// for fields missing from the user's file.
 pub const DEFAULT_CONFIG: &str = include_str!("../config.default.toml");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Timer {
-    /// Скільки часу в поточній зоні.
+    /// Time spent in the current area.
     Zone,
-    /// Скільки часу з запуску гри.
+    /// Time since the game started.
     Session,
-    /// Без таймера.
+    /// No timer.
     None,
 }
 
@@ -24,7 +24,7 @@ pub struct ButtonTpl {
     pub url: String,
 }
 
-/// Поля статусу; у контекстних секціях усі необов'язкові й перекривають `default`.
+/// Status fields; in context sections all are optional and override `default`.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Fields {
@@ -39,7 +39,7 @@ pub struct Fields {
 }
 
 impl Fields {
-    /// `self` поверх `base`.
+    /// `self` layered over `base`.
     pub fn over(&self, base: &Fields) -> Fields {
         Fields {
             details: self.details.clone().or_else(|| base.details.clone()),
@@ -85,18 +85,18 @@ pub struct Config {
     pub client_id: String,
     pub assets_url: String,
     pub log_path: Option<PathBuf>,
-    /// Ім'я свого персонажа; `None` — визначати з лога.
+    /// The player's character name; `None` — detect from the log.
     pub character: Option<String>,
     pub presence: Presence,
 }
 
 impl Default for Config {
     fn default() -> Self {
-        parse(DEFAULT_CONFIG, None).expect("config.default.toml має бути валідним")
+        parse(DEFAULT_CONFIG, None).expect("config.default.toml must be valid")
     }
 }
 
-/// Розбирає конфіг користувача, доповнюючи відсутнє з `defaults`.
+/// Parses a user config, filling in anything missing from `defaults`.
 fn parse(text: &str, defaults: Option<&Config>) -> Result<Config> {
     let raw: RawConfig = toml::from_str(text)?;
     let Some(d) = defaults else {
@@ -110,7 +110,7 @@ fn parse(text: &str, defaults: Option<&Config>) -> Result<Config> {
     };
     let p = raw.presence;
     let dp = &d.presence;
-    // Кожна секція користувача — поверх відповідної секції за замовчуванням.
+    // Each user section is layered over the matching default section.
     let presence = Presence {
         default: p.default.over(&dp.default),
         campaign: p.campaign.over(&dp.campaign),
@@ -140,7 +140,7 @@ pub fn cache_dir() -> Option<PathBuf> {
     dirs::cache_dir().map(|d| d.join("poe-rpc"))
 }
 
-/// Читає конфіг; якщо його нема — створює з документованим дефолтом.
+/// Reads the config; creates it from the documented default if missing.
 pub fn load() -> Result<Config> {
     let defaults = Config::default();
     let Some(path) = config_path() else { return Ok(defaults) };
@@ -151,8 +151,8 @@ pub fn load() -> Result<Config> {
         std::fs::write(&path, DEFAULT_CONFIG).ok();
         return Ok(defaults);
     }
-    let text = std::fs::read_to_string(&path).with_context(|| format!("читання {}", path.display()))?;
-    parse(&text, Some(&defaults)).with_context(|| format!("помилка в {}", path.display()))
+    let text = std::fs::read_to_string(&path).with_context(|| format!("reading {}", path.display()))?;
+    parse(&text, Some(&defaults)).with_context(|| format!("error in {}", path.display()))
 }
 
 #[cfg(test)]

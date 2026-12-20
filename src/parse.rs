@@ -1,10 +1,10 @@
-//! Розбір рядків `Client.txt` у події.
+//! Parsing `Client.txt` lines into events.
 //!
-//! Формат рядка:
-//! `2026/12/18 19:53:15 17210117 2caa05ff [DEBUG Client 316] <повідомлення>`
-//! Системні повідомлення чату починаються з `: ` (на відміну від чату гравців,
-//! де перед двокрапкою стоїть `#`, `@`, `$` тощо + ім'я), тож фрази на кшталт
-//! «X has joined the area.» від гравців у чаті не сприймаються як події.
+//! Line format:
+//! `2026/12/18 19:53:15 17210117 2caa05ff [DEBUG Client 316] <message>`
+//! System chat messages start with `: ` (unlike player chat, which has `#`, `@`,
+//! `$` etc. plus a name before the colon), so players typing something like
+//! "X has joined the area." in chat are not treated as events.
 
 use std::sync::LazyLock;
 
@@ -13,13 +13,13 @@ use regex::Regex;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Event {
-    /// Гра (пере)запустилась і почала новий лог-сеанс.
+    /// The game (re)started and opened a new log session.
     LogOpened,
-    /// Гра згенерувала зону: внутрішній ID, рівень і сід інстансу
-    /// (той самий сід = той самий інстанс, наприклад повернення порталом).
+    /// The game generated an area: internal ID, level and instance seed
+    /// (same seed = same instance, e.g. returning through a portal).
     AreaGenerated { id: String, level: u32, seed: u64 },
-    /// `[SCENE] Set Source [...]`: перша після генерації — назва зони мовою
-    /// клієнта, наступні — відкриті панелі (Атлас, карта акту).
+    /// `[SCENE] Set Source [...]`: the first one after generation is the area name
+    /// in the client language, later ones are open panels (Atlas, act map).
     Scene(String),
     LevelUp { name: String, class: String, level: u32 },
     Slain { name: String },
@@ -29,7 +29,7 @@ pub enum Event {
     TradeAccepted,
 }
 
-/// Подія разом з часом з лога (unix, мілісекунди).
+/// An event with its log timestamp (unix, milliseconds).
 #[derive(Debug, Clone)]
 pub struct Stamped {
     pub at_ms: i64,
@@ -46,7 +46,7 @@ re!(LINE, r"^(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) \d+ [0-9a-f]+ \[[A-Z]+ Client \d+\
 re!(GENERATING, r#"^Generating level (\d+) area "([^"]+)"(?: with seed (\d+))?"#);
 re!(SCENE, r"^\[SCENE\] Set Source \[(.*)\]$");
 // «: Name (Class) is now level 85» / «: Name (Класс) достигает 85 уровня» /
-// інші мови: ім'я без пробілів, клас у дужках, число рівня десь далі.
+// other languages: name without spaces, class in parentheses, level number later.
 re!(LEVEL, r"^: (\S+) \(([^()]+)\) \D*?(\d{1,3})\D*$");
 re!(SLAIN, r"^: (\S+) (?:has been slain|был повержен|была повержена)\.$");
 re!(JOINED, r"^: (\S+) (?:has joined the area|присоединил(?:ся|ась))\.$");

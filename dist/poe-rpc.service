@@ -1,5 +1,5 @@
 [Unit]
-Description=Discord Rich Presence для Path of Exile 2
+Description=Discord Rich Presence for Path of Exile 2
 After=graphical-session.target
 
 [Service]

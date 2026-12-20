@@ -1,4 +1,4 @@
-//! Пошук гри: чи запущена, і де лежить її `Client.txt`.
+//! Game detection: whether it is running and where its `Client.txt` is.
 
 use std::path::{Path, PathBuf};
 
@@ -6,7 +6,7 @@ use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind};
 
 const LOG_REL: &str = "logs/Client.txt";
 
-/// Відстежує процес PoE2. Перевірка дешева: лише імена й командні рядки.
+/// Tracks the PoE2 process. The check is cheap: only names and command lines.
 pub struct ProcessWatch {
     sys: System,
 }
@@ -16,8 +16,8 @@ impl ProcessWatch {
         System::new().ok().map(|sys| Self { sys })
     }
 
-    /// Повертає шлях до теки гри (якщо вдалось визначити) або `Some(None)`,
-    /// якщо гра запущена, але тека невідома; `None` — гра не запущена.
+    /// Returns the game directory (if it could be determined), `Some(None)` if the
+    /// game is running but its directory is unknown, `None` if it is not running.
     pub fn find(&mut self) -> Option<Option<PathBuf>> {
         self.sys.refresh_processes_specifics(
             ProcessesToUpdate::All,
@@ -32,7 +32,7 @@ impl ProcessWatch {
             if !haystack.contains("pathofexile") {
                 continue;
             }
-            // Відсіюємо PoE1: шукаємо «Path of Exile 2» у шляху, якщо шлях узагалі видно.
+            // Filter out PoE1: require "Path of Exile 2" in the path, if a path is visible.
             let has_path = cmd.contains('/') || cmd.contains('\\');
             if has_path && !haystack.contains("path of exile 2") && !haystack.contains("poe2") {
                 continue;
@@ -47,8 +47,8 @@ impl ProcessWatch {
     }
 }
 
-/// Витягує теку гри з командного рядка: і `/mnt/.../Path of Exile 2/PathOfExileSteam.exe`,
-/// і `Z:\mnt\...\Path of Exile 2\PathOfExileSteam.exe` (Wine), і `C:\...` (Windows).
+/// Extracts the game directory from a command line: `/mnt/.../Path of Exile 2/PathOfExileSteam.exe`,
+/// `Z:\mnt\...\Path of Exile 2\PathOfExileSteam.exe` (Wine) and `C:\...` (Windows).
 fn game_dir_from_cmd(cmd: &str) -> Option<PathBuf> {
     let lower = cmd.to_lowercase();
     let end = lower.find("path of exile 2")? + "path of exile 2".len();
@@ -63,7 +63,7 @@ fn game_dir_from_cmd(cmd: &str) -> Option<PathBuf> {
     path.join(LOG_REL).exists().then_some(path)
 }
 
-/// Початок шляху: перший `/` або `X:\` перед кінцем.
+/// Start of the path: the first `/` or `X:\` before the end.
 fn find_path_start(s: &str) -> usize {
     let unix = s.rfind(" /").map(|i| i + 1).or_else(|| s.starts_with('/').then_some(0));
     let win = s
@@ -77,7 +77,7 @@ fn find_path_start(s: &str) -> usize {
     }
 }
 
-/// Кандидати на `Client.txt` без запущеної гри: бібліотеки Steam + стандартні шляхи.
+/// `Client.txt` candidates without a running game: Steam libraries + default paths.
 pub fn candidate_logs() -> Vec<PathBuf> {
     let mut dirs: Vec<PathBuf> = Vec::new();
     for lib in steam_libraries() {
@@ -90,7 +90,7 @@ pub fn candidate_logs() -> Vec<PathBuf> {
         }
     }
     let mut logs: Vec<PathBuf> = dirs.into_iter().map(|d| d.join(LOG_REL)).filter(|p| p.exists()).collect();
-    // Найсвіжіший лог першим.
+    // Most recently modified log first.
     logs.sort_by_key(|p| std::cmp::Reverse(p.metadata().and_then(|m| m.modified()).ok()));
     logs.dedup();
     logs

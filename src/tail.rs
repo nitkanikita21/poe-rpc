@@ -1,4 +1,4 @@
-//! Інкрементальне читання `Client.txt`.
+//! Incremental reading of `Client.txt`.
 
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
@@ -6,8 +6,8 @@ use std::path::{Path, PathBuf};
 
 use crate::parse::{Stamped, parse_line};
 
-/// Скільки хвоста лога перечитувати при старті, щоб відновити стан
-/// (останній рівень персонажа, поточна зона). Лог PoE може важити гігабайти.
+/// How much of the log tail to replay on startup to restore state
+/// (latest character level, current area). PoE logs can reach gigabytes.
 const REPLAY_BYTES: u64 = 24 * 1024 * 1024;
 
 pub struct Tailer {
@@ -17,7 +17,7 @@ pub struct Tailer {
 }
 
 impl Tailer {
-    /// Відкриває лог і повертає події з його хвоста для відновлення стану.
+    /// Opens the log and returns events from its tail to restore state.
     pub fn open(path: &Path) -> std::io::Result<(Self, Vec<Stamped>)> {
         let mut file = File::open(path)?;
         let len = file.metadata()?.len();
@@ -26,7 +26,7 @@ impl Tailer {
         let mut buf = Vec::with_capacity((len - start) as usize);
         file.read_to_end(&mut buf)?;
         let mut t = Self { path: path.to_path_buf(), pos: start + buf.len() as u64, partial: Vec::new() };
-        // Якщо почали з середини файлу — перший рядок неповний.
+        // Starting mid-file means the first line is partial.
         let body = if start > 0 {
             buf.iter().position(|&b| b == b'\n').map_or(&buf[..0], |i| &buf[i + 1..])
         } else {
@@ -40,12 +40,12 @@ impl Tailer {
         &self.path
     }
 
-    /// Дочитує все нове, що з'явилось з минулого разу.
+    /// Reads everything appended since the last call.
     pub fn poll(&mut self) -> Vec<Stamped> {
         let Ok(mut file) = File::open(&self.path) else { return Vec::new() };
         let Ok(len) = file.metadata().map(|m| m.len()) else { return Vec::new() };
         if len < self.pos {
-            // Файл обрізали або перестворили — читаємо з початку.
+            // File was truncated or recreated — read from the start.
             self.pos = 0;
             self.partial.clear();
         }
@@ -106,7 +106,7 @@ mod tests {
         f.flush().unwrap();
         assert_eq!(t.poll().len(), 1);
 
-        // Перестворення файлу.
+        // Recreate the file.
         std::fs::write(&p, "2026/12/18 20:00:00 ***** LOG FILE OPENING *****\n").unwrap();
         assert_eq!(t.poll().len(), 1);
         std::fs::remove_dir_all(&dir).ok();

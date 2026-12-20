@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Качає окремі арти для конкретних зон: assets/zones/z_<назва>.jpg + data/zone_art.json (id -> ключ).
+"""Downloads per-area art: assets/zones/z_<name>.jpg + data/zone_art.json (id -> key).
 
-  * скриншоти зон з poe2wiki.net («<Name> area screenshot.*») — кампанія, міста;
-  * арти сховищ з меню вибору сховища (cdn.poe2db.tw HideoutImages).
+  * area screenshots from poe2wiki.net ("<Name> area screenshot.*") — campaign, towns;
+  * hideout art from the hideout selection menu (cdn.poe2db.tw HideoutImages).
 
-gen_data.py потім віддає перевагу цим артам над загальним екраном завантаження.
-Запуск: python3 -I tools/fetch_art.py  (з кореня репо; потрібен magick)
+gen_data.py then prefers this art over the generic loading screen.
+Run: python3 -I tools/fetch_art.py  (from the repo root; needs magick)
 """
 import json
 import re
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "zones"
 WIKI = "https://www.poe2wiki.net/w/api.php"
-WIKI_UA = {"User-Agent": "poe-rpc/0.1"}  # браузерний UA Anubis не пускає
+WIKI_UA = {"User-Agent": "poe-rpc/0.1"}  # Anubis blocks browser UAs
 WEB_UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0"}
 HIDEOUT_PAGE = "https://poe2db.tw/us/Hideout"
 SIZE = 512
@@ -38,7 +38,7 @@ def norm(name: str) -> str:
 
 
 def convert(data: bytes, dst: Path) -> None:
-    """Центральний квадрат, трохи світліше (скриншоти темні), JPEG."""
+    """Center square, slightly brighter (screenshots are dark), JPEG."""
     with tempfile.NamedTemporaryFile() as f:
         f.write(data)
         f.flush()
@@ -50,7 +50,7 @@ def convert(data: bytes, dst: Path) -> None:
 
 
 def wiki_screenshots() -> dict[str, str]:
-    """норм. назва зони -> URL файлу (перший знайдений, без «… 2»)."""
+    """normalized area name -> file URL (first match, skipping "… 2")."""
     titles, off = [], 0
     while True:
         d = wiki(action="query", list="search", srsearch='"area screenshot"', srnamespace=6, srlimit=50, sroffset=off)
@@ -73,7 +73,7 @@ def wiki_screenshots() -> dict[str, str]:
 
 
 def hideout_images() -> dict[str, str]:
-    """норм. назва сховища -> URL арту з poe2db."""
+    """normalized hideout name -> art URL on poe2db."""
     html = get(HIDEOUT_PAGE, WEB_UA).decode()
     urls = set(re.findall(r'https://cdn\.poe2db\.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/(\w+)\.webp', html))
     out = {}
@@ -87,7 +87,7 @@ def main() -> None:
     rows = json.loads((ROOT / "data" / "wiki_areas.json").read_text())
     shots = wiki_screenshots()
     hideouts = hideout_images()
-    print(f"скриншотів: {len(shots)}, сховищ: {len(hideouts)}")
+    print(f"screenshots: {len(shots)}, hideouts: {len(hideouts)}")
 
     jobs: dict[str, list[str]] = {}  # url -> [area id]
     for r in rows:
@@ -95,7 +95,7 @@ def main() -> None:
         n = norm(name)
         url = None
         if r.get("is hideout area") == "1":
-            # «Shoreline Hideout» або id «HideoutShoreline» -> shorelinehideout
+            # "Shoreline Hideout" or id "HideoutShoreline" -> shorelinehideout
             alt = norm(re.sub(r"^Hideout", "", aid) + "Hideout")
             url = hideouts.get(n) or hideouts.get(alt)
         url = url or shots.get(n)
@@ -118,7 +118,7 @@ def main() -> None:
         for aid in ids:
             art[aid] = key
     (ROOT / "data" / "zone_art.json").write_text(json.dumps(art, indent=0, sort_keys=True))
-    print(f"нових файлів: {done}, зон з окремим артом: {len(art)}")
+    print(f"new files: {done}, areas with their own art: {len(art)}")
 
 if __name__ == "__main__":
     main()

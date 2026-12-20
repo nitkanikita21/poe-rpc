@@ -1,4 +1,4 @@
-//! Стан гравця, який складається з подій лога.
+//! Player state, built up from log events.
 
 use std::collections::{BTreeSet, HashSet};
 
@@ -12,7 +12,7 @@ pub struct Area {
     pub id: String,
     pub level: u32,
     pub seed: u64,
-    /// Назва мовою клієнта (з `[SCENE] Set Source`), якщо вже прийшла.
+    /// Name in the client language (from `[SCENE] Set Source`), once it arrives.
     pub local_name: Option<String>,
     pub entered_at_ms: i64,
 }
@@ -20,12 +20,12 @@ pub struct Area {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Character {
     pub name: String,
-    /// Клас мовою клієнта, як у лозі.
+    /// Class in the client language, as in the log.
     pub class: String,
     pub level: u32,
 }
 
-/// Лічильники з моменту запуску гри.
+/// Counters since the game started.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Session {
     pub started_ms: Option<i64>,
@@ -34,9 +34,9 @@ pub struct Session {
     pub last_death_ms: Option<i64>,
     pub levels_gained: u32,
     pub trades: u32,
-    /// Різні інстанси мап (id + сід), у які заходив гравець.
+    /// Distinct map instances (id + seed) the player entered.
     pub maps: HashSet<(String, u64)>,
-    /// Різні зони (за ID), у яких побував гравець.
+    /// Distinct areas (by ID) the player visited.
     pub zones: HashSet<String>,
 }
 
@@ -44,15 +44,15 @@ pub struct Session {
 pub struct State {
     pub game_running: bool,
     pub area: Option<Area>,
-    /// Відкрита панель поверх зони: «Atlas», «Акт 4» тощо.
+    /// Panel open over the area: "Atlas", "Act 4" etc.
     pub panel: Option<String>,
-    /// Поточний персонаж гравця (обирається з `chars`).
+    /// The player's current character (picked from `chars`).
     pub me: Option<Character>,
-    /// Останній відомий стан кожного персонажа, що апав рівень (старі → нові).
+    /// Last known state of every character that levelled up (oldest → newest).
     pub chars: Vec<Character>,
-    /// Імена, що заходили/виходили із зони, — це точно не гравець.
+    /// Names that joined/left the area — definitely not the player.
     pub others: HashSet<String>,
-    /// Персонаж, явно вказаний у конфігу (`character`).
+    /// Character explicitly set in the config (`character`).
     pub pinned: Option<String>,
     pub party: BTreeSet<String>,
     pub afk: bool,
@@ -60,12 +60,12 @@ pub struct State {
 }
 
 impl State {
-    /// Застосовує подію; повертає `true`, якщо щось змінилось.
+    /// Applies an event; returns `true` if anything changed.
     pub fn apply(&mut self, s: &Stamped) -> bool {
         let before = self.clone();
         match &s.event {
             Event::LogOpened => {
-                // Новий запуск гри: сеансові речі скидаємо, персонажа — ні.
+                // New game launch: reset session data, but keep the character.
                 self.area = None;
                 self.panel = None;
                 self.party.clear();
@@ -73,7 +73,7 @@ impl State {
                 self.session = Session { started_ms: Some(s.at_ms), ..Session::default() };
             }
             Event::AreaGenerated { id, level, seed } => {
-                // Той самий інстанс (портал туди-назад) не скидає таймер, групу й смерті в зоні.
+                // The same instance (portal out and back) keeps the timer, party and area deaths.
                 let same = self.area.as_ref().is_some_and(|a| a.id == *id && a.seed == *seed);
                 let entered_at_ms = match &self.area {
                     Some(a) if same => a.entered_at_ms,
@@ -128,7 +128,7 @@ impl State {
         self.me.as_ref().is_some_and(|c| c.name == name)
     }
 
-    /// Чи може це ім'я належати гравцеві (а не напарнику з групи).
+    /// Whether this name could be the player (rather than a party member).
     fn could_be_me(&self, name: &str) -> bool {
         match &self.pinned {
             Some(p) => p == name,
@@ -136,14 +136,14 @@ impl State {
         }
     }
 
-    /// Запам'ятовує персонажа (напр. з кешу чи level-up) і перевибирає «себе».
+    /// Remembers a character (e.g. from the cache or a level-up) and re-picks the player.
     pub fn remember(&mut self, c: Character) {
         self.chars.retain(|x| x.name != c.name);
         self.chars.push(c);
         self.pick_me();
     }
 
-    /// Задає персонажа з конфігу (`None` — визначати автоматично).
+    /// Sets the character from the config (`None` — detect automatically).
     pub fn set_pinned(&mut self, name: Option<String>) {
         self.pinned = name;
         self.pick_me();
@@ -223,7 +223,7 @@ mod tests {
         s.apply(&st(4, Event::Slain { name: "buddy".into() }));
         assert_eq!(s.session.deaths, 0);
 
-        // Напарник апнув рівень ще до того, як ми побачили його в групі.
+        // A party member levelled up before we ever saw them in the party.
         s.apply(&st(5, Event::LevelUp { name: "late".into(), class: "Monk".into(), level: 50 }));
         assert_eq!(s.me.as_ref().unwrap().name, "late");
         s.apply(&st(6, Event::Joined { name: "late".into() }));

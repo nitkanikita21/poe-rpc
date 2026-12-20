@@ -1,70 +1,90 @@
 # poe-rpc
 
-Discord Rich Presence для **Path of Exile 2**. Працює на Linux (Steam/Proton) і Windows.
+*[Українською](README.uk.md)*
 
-У статусі видно:
+Discord Rich Presence for **Path of Exile 2**. Built for Linux (Steam / Proton); Windows should work too but is untested.
 
-- **зону**: акт і локацію в кампанії, мапу з рівнем зони, місто чи сховище, а також коли відкритий Атлас або карта акту;
-- **персонажа**: клас (асцендант) і рівень, портрет класу маленькою картинкою;
-- **арт зони**: офіційний loading screen, обрізаний квадратом;
-- **таймер** у поточній зоні (або від початку сесії), **розмір групи**, **AFK**, кількість смертей за сесію (у підказці до великої картинки);
-- кнопку «Зона на вікі» (її бачать інші, не ти).
+Your status shows:
 
-Усе оновлюється одразу: лог читається через inotify, щойно гра в нього пише. Discord пропускає не більше 5 оновлень за 20 с; надлишок відкладається й надсилається першим, щойно з'явиться місце.
+- **the area**: act and location in the campaign, map with its area level, town or hideout, and when the Atlas or an act map is open;
+- **the character**: class (ascendancy) and level, with the class portrait as the small image;
+- **area art**: hideout art, campaign screenshots (144 areas) or the act's loading screen, cropped to a square;
+- a **timer** for the current area (or the whole session), **party size**, **AFK**, and session deaths (in the large image tooltip);
+- an "Area on wiki" button (visible to others, not to you).
 
-## Як це працює
+Everything updates instantly: the log is read via inotify as soon as the game writes to it. Discord allows at most 5 updates per 20 s; anything over that is held back and sent as soon as there is room.
 
-1. Гра пише події в `Path of Exile 2/logs/Client.txt`:
+## How it works
+
+1. The game writes events to `Path of Exile 2/logs/Client.txt`:
    `Generating level 77 area "MapDomicile"`, `[SCENE] Set Source [Domicile]`,
    `: nick (Infernalist) is now level 85`, `has joined the area`, `has been slain`, AFK.
-   Розбираються англійська й російська версії клієнта; клас розпізнається будь-якою з 11 мов.
-2. `data/areas.json` відображає ID зони в англійську назву, акт, тип і арт (449 зон з poe2wiki).
-   Для нових зон, яких ще нема у вікі, арт береться за префіксом акту.
-3. Статус надсилається через локальний IPC Discord (`discord-ipc-0`) від імені
-   застосунку «Path of Exile 2» (його ID задається в конфігу).
-4. Картинки Discord бере за URL з `assets/` цього репозиторію.
+   English and Russian clients are supported; the class is recognized in any of the 11 client languages.
+2. `data/areas.json` maps an area ID to its English name, act, kind and art (449 areas from poe2wiki).
+   For new areas not yet on the wiki, the art is chosen by act prefix.
+3. Party members (anyone who joins or leaves your area) are never mistaken for you.
+4. The status is sent over Discord's local IPC (`discord-ipc-0`) as the
+   "Path of Exile 2" application (its ID is set in the config).
+5. Discord loads the pictures by URL from this repository's `assets/`.
 
-## Встановлення
+## Installation
+
+From a [release](https://github.com/nitkanikita21/poe-rpc/releases):
 
 ```sh
-cargo install --path .
-systemctl --user enable --now poe-rpc.service   # після копіювання dist/poe-rpc.service у ~/.config/systemd/user/
+tar xzf poe-rpc-*-x86_64-linux.tar.gz && cd poe-rpc-*-x86_64-linux
+install -Dm755 poe-rpc ~/.local/bin/poe-rpc
+install -Dm644 poe-rpc.service ~/.config/systemd/user/poe-rpc.service
+sed -i 's|%h/.cargo/bin|%h/.local/bin|' ~/.config/systemd/user/poe-rpc.service
+systemctl --user enable --now poe-rpc
 ```
 
-## Налаштування
+From source:
 
-Конфіг створюється при першому запуску: `~/.config/poe-rpc/config.toml`
-(повна довідка — в [`config.default.toml`](config.default.toml)). Він **перечитується на льоту**:
-зберіг файл — статус оновився. Якщо в конфігу помилка, у консолі буде повідомлення, а програма працюватиме далі зі старою версією.
+```sh
+cargo install --git https://github.com/nitkanikita21/poe-rpc
+install -Dm644 dist/poe-rpc.service ~/.config/systemd/user/poe-rpc.service
+systemctl --user enable --now poe-rpc
+```
 
-Усі поля статусу задаються шаблонами:
+Logs: `journalctl --user -u poe-rpc -f`.
+
+## Configuration
+
+The config is created on first run at `~/.config/poe-rpc/config.toml`
+(full reference in [`config.default.toml`](config.default.toml)). It is **reloaded live**:
+save the file and the status updates. If the config has an error, it is printed to the console and the program keeps using the previous version.
+
+Every status field is a template:
 
 ```toml
 [presence.default]
 details = "{zone}"
-state   = "{class} · {level} рівень[ · група {party}]"
-large_text = "{zone}[ — {zone_en}][ · ☠ {deaths|смерть|смерті|смертей} за сесію]"
+state   = "{class} · level {level}[ · party {party}]"
+large_text = "{zone}[ — {zone_en}][ · ☠ {deaths|death|deaths} this session]"
 
-[presence.map]        # перекриває default лише на мапах
-details = "{zone} · рівень {area_level}"
+[presence.map]        # overrides default only on maps
+details = "{zone} · level {area_level}"
 
 [presence.hideout]
-state = "{class} · {level}[ · {maps_done|мапа|мапи|мап} за сесію]"
+state = "{class} · level {level}[ · {maps_done|map|maps} this session]"
 ```
 
-- `{змінна}` — понад 30 змінних: зона, персонаж, група, лічильники сесії (смерті, мапи, рівні, угоди), час, AFK.
-- `[ ... ]` — необов'язковий шматок: зникає, якщо значення всередині порожнє або лічильник дорівнює 0.
-- `{n|форма|форми|форм}` — правильна форма слова (1 мапа, 3 мапи, 5 мап); `{n|map|maps}` — англійською.
-- Секції-контексти: `campaign`, `map`, `town`, `hideout`, `other`, `menu`, `atlas`, `panel`, `afk`.
-  Порядок: default → контекст → панель → afk; кожна наступна перекриває лише ті поля, які в ній вказані.
+- `{var}` — 30+ variables: area, character, party, session counters (deaths, maps, levels, trades), time, AFK.
+- `[ ... ]` — optional part: dropped if a value inside is empty or a counter is 0.
+- `{n|map|maps}` — the right word form; `{n|мапа|мапи|мап}` uses Slavic plural rules (1 мапа, 3 мапи, 5 мап).
+- Context sections: `campaign`, `map`, `town`, `hideout`, `other`, `menu`, `atlas`, `panel`, `afk`.
+  Order: default → context → panel → afk; each later section overrides only the fields it sets.
+- `character = "Name"` pins your character if auto-detection picks the wrong one.
 
-`poe-rpc --force` вважає гру запущеною: так можна перевірити статус без гри.
+`poe-rpc --force` pretends the game is running, so you can test the status without it.
 
-## Оновлення даних
+## Updating the data
 
 ```sh
-python3 -I tools/gen_data.py   # перегенерує data/areas.json і data/classes.json
+python3 -I tools/fetch_art.py  # downloads per-area art and writes data/zone_art.json
+python3 -I tools/gen_data.py   # regenerates data/areas.json and data/classes.json
 ```
 
-Арти: loading screens і портрети асцендантів з [poe2wiki.net](https://www.poe2wiki.net)
-(© Grinding Gear Games), назви класів з [poe2db.tw](https://poe2db.tw).
+Art: loading screens, area screenshots and ascendancy portraits from [poe2wiki.net](https://www.poe2wiki.net),
+hideout art and class names from [poe2db.tw](https://poe2db.tw) (© Grinding Gear Games).

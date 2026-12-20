@@ -1,7 +1,7 @@
-//! poe-rpc — Discord Rich Presence для Path of Exile 2.
+//! poe-rpc — Discord Rich Presence for Path of Exile 2.
 //!
-//! Читає `Client.txt` гри (зона, рівень, клас, смерті, пати, AFK) і показує це
-//! у статусі Discord з артами зон і портретами асцендантів.
+//! Reads the game's `Client.txt` (area, level, class, deaths, party, AFK) and shows
+//! it as a Discord status with area art and ascendancy portraits.
 
 mod config;
 mod data;
@@ -24,14 +24,14 @@ use discord::{Discord, Outcome};
 use state::{Character, State};
 use tail::Tailer;
 
-/// Страховочне опитування лога на випадок, якщо inotify щось пропустить.
+/// Fallback log polling in case inotify misses something.
 const POLL_EVERY: Duration = Duration::from_secs(2);
 const PROC_EVERY: Duration = Duration::from_secs(3);
 
 enum Msg {
     LogTouched,
     ConfigTouched,
-    /// `None` — гра не запущена; `Some(dir)` — запущена (тека, якщо відома).
+    /// `None` — game not running; `Some(dir)` — running (game dir, if known).
     Game(Option<Option<PathBuf>>),
     Quit,
 }
@@ -40,7 +40,7 @@ fn main() -> Result<()> {
     let mut cfg = config::load()?;
     let (tx, rx) = mpsc::channel::<Msg>();
     let _config_watch = config::config_path().and_then(|p| {
-        eprintln!("[poe-rpc] конфіг: {}", p.display());
+        eprintln!("[poe-rpc] config: {}", p.display());
         watch_file(&p, tx.clone(), || Msg::ConfigTouched)
     });
     {
@@ -51,7 +51,7 @@ fn main() -> Result<()> {
     }
     let force = std::env::args().any(|a| a == "--force");
     if force {
-        // Для перевірки без гри: вважаємо, що гра запущена.
+        // For testing without the game: pretend it is running.
         let _ = tx.send(Msg::Game(Some(None)));
     } else {
         spawn_process_watch(tx.clone());
@@ -69,13 +69,13 @@ fn main() -> Result<()> {
     if let Some(p) = initial_log {
         log = open_log(&p, &mut state, &tx);
     } else {
-        eprintln!("[poe-rpc] Client.txt поки не знайдено — чекаю на запуск гри");
+        eprintln!("[poe-rpc] Client.txt not found yet — waiting for the game to start");
     }
 
     let mut discord = Discord::new(cfg.client_id.clone());
     let mut retry_at: Option<Instant> = None;
     let mut last_shown = String::new();
-    let mut saved_me = None; // перший прохід завжди оновить кеш
+    let mut saved_me = None; // the first pass always refreshes the cache
 
     loop {
         let wait = retry_at.map_or(POLL_EVERY, |t| t.saturating_duration_since(Instant::now()).min(POLL_EVERY));
@@ -84,7 +84,7 @@ fn main() -> Result<()> {
             Ok(Msg::Game(g)) => {
                 let running = g.is_some();
                 if running != state.game_running {
-                    eprintln!("[poe-rpc] гра {}", if running { "запущена" } else { "закрита" });
+                    eprintln!("[poe-rpc] game {}", if running { "started" } else { "closed" });
                 }
                 state.game_running = running;
                 if let Some(Some(dir)) = g
@@ -98,7 +98,7 @@ fn main() -> Result<()> {
                     game_dir = Some(dir);
                 }
                 if running && log.is_none() {
-                    // Гра запущена, але тека невідома — пробуємо ще раз автопошук.
+                    // Game is running but its dir is unknown — retry auto-detection.
                     if let Some(p) = game::candidate_logs().into_iter().next() {
                         log = open_log(&p, &mut state, &tx);
                     }
@@ -112,9 +112,9 @@ fn main() -> Result<()> {
                     }
                     cfg = new;
                     state.set_pinned(cfg.character.clone());
-                    eprintln!("[poe-rpc] конфіг перечитано");
+                    eprintln!("[poe-rpc] config reloaded");
                 }
-                Err(e) => eprintln!("[poe-rpc] {e:#} — лишаю попередній конфіг"),
+                Err(e) => eprintln!("[poe-rpc] {e:#} — keeping the previous config"),
             },
             Ok(Msg::LogTouched) | Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => break,
@@ -137,7 +137,7 @@ fn main() -> Result<()> {
                 let shown = describe(activity.as_ref());
                 if shown != last_shown {
                     if !shown.is_empty() {
-                        eprintln!("[статус] {shown}");
+                        eprintln!("[status] {shown}");
                     }
                     last_shown = shown;
                 }
@@ -154,7 +154,7 @@ fn open_log(path: &Path, state: &mut State, tx: &mpsc::Sender<Msg>) -> Option<(T
     let (tailer, replay) = match Tailer::open(path) {
         Ok(v) => v,
         Err(e) => {
-            eprintln!("[poe-rpc] не відкрився {}: {e}", path.display());
+            eprintln!("[poe-rpc] cannot open {}: {e}", path.display());
             return None;
         }
     };
@@ -163,13 +163,13 @@ fn open_log(path: &Path, state: &mut State, tx: &mpsc::Sender<Msg>) -> Option<(T
         state.apply(ev);
     }
     state.game_running = running;
-    eprintln!("[poe-rpc] лог: {} (відновлено {} подій)", path.display(), replay.len());
+    eprintln!("[poe-rpc] log: {} (replayed {} events)", path.display(), replay.len());
 
     let watcher = watch_file(path, tx.clone(), || Msg::LogTouched)?;
     Some((tailer, watcher))
 }
 
-/// Стежить за файлом через inotify (за його текою, бо файл можуть перестворити).
+/// Watches a file via inotify (through its directory, since the file may be recreated).
 fn watch_file(path: &Path, tx: mpsc::Sender<Msg>, msg: fn() -> Msg) -> Option<RecommendedWatcher> {
     let file_name = path.file_name().map(|n| n.to_owned());
     let mut watcher = notify::recommended_watcher(move |res: notify::Result<notify::Event>| {
@@ -183,7 +183,7 @@ fn watch_file(path: &Path, tx: mpsc::Sender<Msg>, msg: fn() -> Msg) -> Option<Re
     .ok()?;
     let dir = path.parent().unwrap_or(Path::new("."));
     if let Err(e) = watcher.watch(dir, RecursiveMode::NonRecursive) {
-        eprintln!("[poe-rpc] inotify для {} недоступний ({e})", dir.display());
+        eprintln!("[poe-rpc] inotify unavailable for {} ({e})", dir.display());
     }
     Some(watcher)
 }
@@ -191,7 +191,7 @@ fn watch_file(path: &Path, tx: mpsc::Sender<Msg>, msg: fn() -> Msg) -> Option<Re
 fn spawn_process_watch(tx: mpsc::Sender<Msg>) {
     std::thread::spawn(move || {
         let Some(mut watch) = game::ProcessWatch::new() else {
-            eprintln!("[poe-rpc] не можу читати список процесів — вважаю, що гра запущена");
+            eprintln!("[poe-rpc] cannot read the process list — assuming the game is running");
             let _ = tx.send(Msg::Game(Some(None)));
             return;
         };

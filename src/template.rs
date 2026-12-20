@@ -1,19 +1,19 @@
-//! Крихітний рушій шаблонів статусу.
+//! A tiny template engine for the status.
 //!
-//! - `{name}` — значення змінної; невідома змінна лишається як є (видно помилку).
-//! - `[ ... ]` — необов'язковий шматок: зникає, якщо хоч одна змінна в ньому
-//!   порожня (рядок без тексту чи лічильник, що дорівнює 0). Секції можна вкладати.
-//! - `{name|форма1|форма2|форма3}` — число з правильною формою слова:
-//!   три форми — українські правила (1 смерть, 3 смерті, 5 смертей),
-//!   дві — англійські (1 map, 2 maps).
-//! - `{{`, `}}`, `[[`, `]]` — буквальні дужки.
+//! - `{name}` — variable value; unknown variables are left as-is (so typos show).
+//! - `[ ... ]` — optional part: dropped if any variable inside is empty
+//!   (an empty string or a counter equal to 0). Sections can be nested.
+//! - `{name|form1|form2|form3}` — number with the right word form:
+//!   two forms use English rules (1 map, 2 maps), three forms use
+//!   Slavic rules (1 смерть, 3 смерті, 5 смертей).
+//! - `{{`, `}}`, `[[`, `]]` — literal braces/brackets.
 
 use std::collections::HashMap;
 
 #[derive(Debug, Clone)]
 pub struct Var {
     pub text: String,
-    /// `false` — значення «порожнє» для необов'язкових секцій.
+    /// `false` — the value counts as "empty" for optional sections.
     pub present: bool,
 }
 
@@ -39,7 +39,7 @@ pub fn render(tpl: &str, vars: &Vars) -> String {
     tidy(&text)
 }
 
-/// Рендерить до кінця або до `]` (якщо `in_section`). Повертає (текст, позицію після, усі змінні присутні).
+/// Renders to the end, or to `]` if `in_section`. Returns (text, position after, all variables present).
 fn render_seq(c: &[char], mut i: usize, vars: &Vars, in_section: bool) -> (String, usize, bool) {
     let mut out = String::new();
     let mut all_present = true;
@@ -110,7 +110,7 @@ fn with_plural(text: &str, forms: &[&str]) -> String {
     format!("{text} {form}")
 }
 
-/// Прибирає зайві пробіли, що лишились після зниклих секцій.
+/// Collapses extra whitespace left behind by dropped sections.
 fn tidy(s: &str) -> String {
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }

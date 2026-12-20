@@ -1,4 +1,4 @@
-//! Стан + шаблони з конфігу -> вміст статусу Discord.
+//! State + config templates -> Discord activity.
 
 use chrono::Local;
 use discord_rich_presence::activity::{Activity, ActivityType, Assets, Button, Party, Timestamps};
@@ -9,11 +9,11 @@ use crate::parse::now_ms;
 use crate::state::State;
 use crate::template::{Var, Vars, render};
 
-/// Максимум гравців у групі PoE2.
+/// Maximum party size in PoE2.
 const PARTY_MAX: u32 = 6;
-/// `None` — статус треба прибрати. Викликається кожні ≤2 с; змінні часу
-/// (`{zone_time}`, `{clock}`…) оновлюються самі, а дедуплікація в `discord.rs`
-/// шле в Discord лише реальні зміни.
+/// `None` means the status should be cleared. Called every ≤2 s; time variables
+/// (`{zone_time}`, `{clock}`…) update on their own, and deduplication in
+/// `discord.rs` only sends real changes to Discord.
 pub fn build(state: &State, cfg: &Config) -> Option<Activity<'static>> {
     if !state.game_running {
         return None;
@@ -75,7 +75,7 @@ pub fn build(state: &State, cfg: &Config) -> Option<Activity<'static>> {
     Some(act)
 }
 
-/// Шари шаблонів: default → контекст → панель → AFK.
+/// Template layers: default → context → panel → AFK.
 fn select_fields(state: &State, cfg: &Config) -> Fields {
     let p = &cfg.presence;
     let mut f = p.default.clone();
@@ -105,7 +105,7 @@ fn vars(state: &State, cfg: &Config) -> Vars {
     let s = &state.session;
     let mut v = Vars::new();
 
-    // Зона
+    // Area
     let area = state.area.as_ref();
     let info = area.map(|a| resolve_area(&a.id));
     let english = info.as_ref().and_then(|i| i.english_name.clone());
@@ -119,11 +119,11 @@ fn vars(state: &State, cfg: &Config) -> Vars {
         "zone_kind",
         Var::opt(info.as_ref().map(|i| {
             match i.kind {
-                Kind::Campaign => "кампанія",
-                Kind::Map => "мапа",
-                Kind::Town => "місто",
-                Kind::Hideout => "сховище",
-                Kind::Other => "інше",
+                Kind::Campaign => "campaign",
+                Kind::Map => "map",
+                Kind::Town => "town",
+                Kind::Hideout => "hideout",
+                Kind::Other => "other",
             }
         })),
     );
@@ -136,7 +136,7 @@ fn vars(state: &State, cfg: &Config) -> Vars {
     );
     v.insert("zone_img", Var::opt(info.as_ref().map(|i| format!("{base}/zones/{}.jpg", i.img))));
 
-    // Персонаж
+    // Character
     let me = state.me.as_ref();
     let class = me.and_then(|c| resolve_class(&c.class));
     v.insert("char", Var::opt(me.map(|c| c.name.clone())));
@@ -145,14 +145,14 @@ fn vars(state: &State, cfg: &Config) -> Vars {
     v.insert("level", Var::opt(me.map(|c| c.level.to_string())));
     v.insert("class_img", Var::opt(class.map(|c| format!("{base}/classes/{}.png", c.0))));
 
-    // Група
+    // Party
     let size = state.party.len() as u32 + 1;
     v.insert("party", Var::opt((size > 1).then(|| format!("{}/{PARTY_MAX}", size.min(PARTY_MAX)))));
     v.insert("party_size", Var::count(size));
     v.insert("party_max", Var::count(PARTY_MAX));
     v.insert("party_names", Var::text(state.party.iter().cloned().collect::<Vec<_>>().join(", ")));
 
-    // Сесія
+    // Session
     v.insert("deaths", Var::count(s.deaths));
     v.insert("zone_deaths", Var::count(s.zone_deaths));
     v.insert("levels_gained", Var::count(s.levels_gained));
@@ -160,13 +160,13 @@ fn vars(state: &State, cfg: &Config) -> Vars {
     v.insert("zones_visited", Var::count(s.zones.len() as u32));
     v.insert("trades", Var::count(s.trades));
 
-    // Час
+    // Time
     v.insert("zone_time", Var::opt(area.map(|a| duration(now - a.entered_at_ms))));
     v.insert("session_time", Var::opt(s.started_ms.map(|t| duration(now - t))));
     v.insert("last_death_ago", Var::opt(s.last_death_ms.map(|t| duration(now - t))));
     v.insert("clock", Var::text(Local::now().format("%H:%M").to_string()));
 
-    // Інше
+    // Other
     v.insert("afk", Var::opt(state.afk.then_some("AFK")));
     v.insert("game", Var::text("Path of Exile 2"));
     v.insert("assets", Var::text(base));
@@ -176,9 +176,9 @@ fn vars(state: &State, cfg: &Config) -> Vars {
 fn duration(ms: i64) -> String {
     let mins = (ms.max(0) / 60_000) as u64;
     match mins {
-        0 => "<1 хв".into(),
-        m if m < 60 => format!("{m} хв"),
-        m => format!("{} год {:02} хв", m / 60, m % 60),
+        0 => "<1m".into(),
+        m if m < 60 => format!("{m}m"),
+        m => format!("{}h {:02}m", m / 60, m % 60),
     }
 }
 
@@ -191,7 +191,7 @@ fn is_url(s: &str) -> bool {
     s.starts_with("https://") || s.starts_with("http://")
 }
 
-/// Discord приймає текстові поля довжиною 2..=128 символів.
+/// Discord accepts text fields of 2..=128 characters.
 fn fit_text(s: String) -> Option<String> {
     (s.chars().count() >= 2).then(|| truncate(&s, 128))
 }
