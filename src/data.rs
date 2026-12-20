@@ -113,7 +113,7 @@ mod tests {
     #[test]
     fn areas() {
         let a = resolve_area("G1_town");
-        assert_eq!((a.kind, a.act, a.img), (Kind::Town, Some(1), "old_forest"));
+        assert_eq!((a.kind, a.act, a.img), (Kind::Town, Some(1), "z_clearfell_encampment"));
         let m = resolve_area("MapDomicileUnknownNew");
         assert_eq!((m.kind, m.img), (Kind::Map, "atlas"));
         let n = resolve_area("G5_99_new");

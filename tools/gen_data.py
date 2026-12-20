@@ -4,6 +4,7 @@
 Вхід:
   data/wiki_areas.json      — дамп cargo-таблиці `areas` з poe2wiki.net
   data/class_names_raw.json — назви класів усіма мовами клієнта (з poe2db.tw)
+  data/zone_art.json        — окремі арти конкретних зон (від tools/fetch_art.py)
   assets/zones/*.jpg        — квадратні арти зон
 
 Запуск: python3 -I tools/gen_data.py  (з кореня репо)
@@ -31,6 +32,7 @@ def ls_key(page: str | None) -> str | None:
 def main() -> None:
     have = {p.stem for p in (ROOT / "assets" / "zones").glob("*.jpg")}
     rows = json.loads((DATA / "wiki_areas.json").read_text())
+    zone_art = json.loads((DATA / "zone_art.json").read_text())
 
     areas = {}
     by_prefix: dict[str, Counter] = {}
@@ -58,6 +60,9 @@ def main() -> None:
         m = re.match(r"^(G\d+)_", aid)
         if m and img:
             by_prefix.setdefault(m.group(1), Counter())[img] += 1
+        # Окремий арт зони — поверх загального екрана завантаження.
+        if zone_art.get(aid) in have:
+            areas[aid]["img"] = zone_art[aid]
 
     # Найчастіший арт для кожного префікса акту (G1_, G2_, …) — фолбек для
     # нових зон, яких ще нема у вікі.

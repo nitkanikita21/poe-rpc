@@ -14,37 +14,37 @@
 },
 "Abyss_Depths1": {
 "act": 2,
-"img": "abyssal",
+"img": "z_abyssal_depths",
 "kind": "other",
 "name": "Abyssal Depths"
 },
 "Abyss_Depths2": {
 "act": 2,
-"img": "abyssal",
+"img": "z_abyssal_depths",
 "kind": "other",
 "name": "Abyssal Depths"
 },
 "Abyss_Depths3": {
 "act": 2,
-"img": "abyssal",
+"img": "z_abyssal_depths",
 "kind": "other",
 "name": "Abyssal Depths"
 },
 "Abyss_Hub": {
 "act": 2,
-"img": "alternate_wellof_souls",
+"img": "z_the_well_of_souls",
 "kind": "other",
 "name": "The Well of Souls"
 },
 "Abyss_Intro": {
 "act": 2,
-"img": "alternate_wellof_souls",
+"img": "z_lightless_passage",
 "kind": "other",
 "name": "Lightless Passage"
 },
 "Abyss_Pinnacle": {
 "act": 10,
-"img": "alternate_wellof_souls",
+"img": "z_the_well_of_souls",
 "kind": "map",
 "name": "The Well of Souls"
 },
@@ -356,7 +356,7 @@
 },
 "G1_1": {
 "act": 1,
-"img": "old_forest",
+"img": "z_the_riverbank",
 "kind": "campaign",
 "name": "The Riverbank"
 },
@@ -368,85 +368,85 @@
 },
 "G1_11": {
 "act": 1,
-"img": "old_forest",
+"img": "z_hunting_grounds",
 "kind": "campaign",
 "name": "Hunting Grounds"
 },
 "G1_12": {
 "act": 1,
-"img": "old_forest",
+"img": "z_freythorn",
 "kind": "campaign",
 "name": "Freythorn"
 },
 "G1_13_1": {
 "act": 1,
-"img": "village",
+"img": "z_ogham_farmlands",
 "kind": "campaign",
 "name": "Ogham Farmlands"
 },
 "G1_13_2": {
 "act": 1,
-"img": "village",
+"img": "z_ogham_village",
 "kind": "campaign",
 "name": "Ogham Village"
 },
 "G1_14": {
 "act": 1,
-"img": "village",
+"img": "z_the_manor_ramparts",
 "kind": "campaign",
 "name": "The Manor Ramparts"
 },
 "G1_15": {
 "act": 1,
-"img": "village",
+"img": "z_ogham_manor",
 "kind": "campaign",
 "name": "Ogham Manor"
 },
 "G1_2": {
 "act": 1,
-"img": "old_forest",
+"img": "z_clearfell",
 "kind": "campaign",
 "name": "Clearfell"
 },
 "G1_3": {
 "act": 1,
-"img": "old_forest",
+"img": "z_mud_burrow",
 "kind": "campaign",
 "name": "Mud Burrow"
 },
 "G1_4": {
 "act": 1,
-"img": "old_forest",
+"img": "z_the_grelwood",
 "kind": "campaign",
 "name": "The Grelwood"
 },
 "G1_5": {
 "act": 1,
-"img": "old_forest",
+"img": "z_the_red_vale",
 "kind": "campaign",
 "name": "The Red Vale"
 },
 "G1_6": {
 "act": 1,
-"img": "old_forest",
+"img": "z_the_grim_tangle",
 "kind": "campaign",
 "name": "The Grim Tangle"
 },
 "G1_7": {
 "act": 1,
-"img": "graveyard",
+"img": "z_cemetery_of_the_eternals",
 "kind": "campaign",
 "name": "Cemetery of the Eternals"
 },
 "G1_8": {
 "act": 1,
-"img": "graveyard",
+"img": "z_mausoleum_of_the_praetor",
 "kind": "campaign",
 "name": "Mausoleum of the Praetor"
 },
 "G1_9": {
 "act": 1,
-"img": "graveyard",
+"img": "z_tomb_of_the_consort",
 "kind": "campaign",
 "name": "Tomb of the Consort"
 },
@@ -458,25 +458,25 @@
 },
 "G1_town": {
 "act": 1,
-"img": "old_forest",
+"img": "z_clearfell_encampment",
 "kind": "town",
 "name": "Clearfell Encampment"
 },
 "G2_1": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_vastiri_outskirts",
 "kind": "campaign",
 "name": "Vastiri Outskirts"
 },
 "G2_10_1": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_mawdun_quarry",
 "kind": "campaign",
 "name": "Mawdun Quarry"
 },
 "G2_10_2": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_mawdun_mine",
 "kind": "campaign",
 "name": "Mawdun Mine"
 },
@@ -494,19 +494,19 @@
 },
 "G2_12_1": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_dreadnought",
 "kind": "campaign",
 "name": "The Dreadnought"
 },
 "G2_12_2": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_dreadnought_vanguard",
 "kind": "campaign",
 "name": "Dreadnought Vanguard"
 },
 "G2_13": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "campaign",
 "name": "Trial of the Sekhemas"
 },
@@ -518,85 +518,85 @@
 },
 "G2_3": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_halani_gates",
 "kind": "campaign",
 "name": "The Halani Gates"
 },
 "G2_3a": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_halani_gates",
 "kind": "campaign",
 "name": "The Halani Gates"
 },
 "G2_3s": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_halani_gates",
 "kind": "campaign",
 "name": "The Halani Gates"
 },
 "G2_4_1": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_keth",
 "kind": "campaign",
 "name": "Keth"
 },
 "G2_4_2": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_lost_city",
 "kind": "campaign",
 "name": "The Lost City"
 },
 "G2_4_3": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_buried_shrines",
 "kind": "campaign",
 "name": "Buried Shrines"
 },
 "G2_5_1": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_mastodon_badlands",
 "kind": "campaign",
 "name": "Mastodon Badlands"
 },
 "G2_5_2": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_bone_pits",
 "kind": "campaign",
 "name": "The Bone Pits"
 },
 "G2_6": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_valley_of_the_titans",
 "kind": "campaign",
 "name": "Valley of the Titans"
 },
 "G2_7": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_titan_grotto",
 "kind": "campaign",
 "name": "The Titan Grotto"
 },
 "G2_8": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_deshar",
 "kind": "campaign",
 "name": "Deshar"
 },
 "G2_8a": {
 "act": 2,
-"img": null,
+"img": "z_deshar",
 "kind": "campaign",
 "name": "Deshar"
 },
 "G2_9_1": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_path_of_mourning",
 "kind": "campaign",
 "name": "Path of Mourning"
 },
 "G2_9_2": {
 "act": 2,
-"img": "caravan_landscape",
+"img": "z_the_spires_of_deshar",
 "kind": "campaign",
 "name": "The Spires of Deshar"
 },
@@ -608,13 +608,13 @@
 },
 "G2_town": {
 "act": 2,
-"img": "caravan",
+"img": "z_the_ardura_caravan",
 "kind": "town",
 "name": "The Ardura Caravan"
 },
 "G3_1": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_sandswept_marsh",
 "kind": "campaign",
 "name": "Sandswept Marsh"
 },
@@ -626,25 +626,25 @@
 },
 "G3_10_Airlock": {
 "act": 3,
-"img": "chaos_temple_trial",
+"img": "z_the_temple_of_chaos",
 "kind": "campaign",
 "name": "The Temple of Chaos"
 },
 "G3_11": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_apex_of_filth",
 "kind": "campaign",
 "name": "Apex of Filth"
 },
 "G3_12": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_temple_of_kopec",
 "kind": "campaign",
 "name": "Temple of Kopec"
 },
 "G3_14": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_utzaal",
 "kind": "campaign",
 "name": "Utzaal"
 },
@@ -656,43 +656,43 @@
 },
 "G3_16": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_aggorat",
 "kind": "campaign",
 "name": "Aggorat"
 },
 "G3_17": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_the_black_chambers",
 "kind": "campaign",
 "name": "The Black Chambers"
 },
 "G3_2_1": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_infested_barrens",
 "kind": "campaign",
 "name": "Infested Barrens"
 },
 "G3_2_2": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_the_matlan_waterways",
 "kind": "campaign",
 "name": "The Matlan Waterways"
 },
 "G3_3": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_jungle_ruins",
 "kind": "campaign",
 "name": "Jungle Ruins"
 },
 "G3_4": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_the_venom_crypts",
 "kind": "campaign",
 "name": "The Venom Crypts"
 },
 "G3_5": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_chimeral_wetlands",
 "kind": "campaign",
 "name": "Chimeral Wetlands"
 },
@@ -710,19 +710,19 @@
 },
 "G3_7": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_the_azak_bog",
 "kind": "campaign",
 "name": "The Azak Bog"
 },
 "G3_8": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_the_drowned_city",
 "kind": "campaign",
 "name": "The Drowned City"
 },
 "G3_9": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_the_molten_vault",
 "kind": "campaign",
 "name": "The Molten Vault"
 },
@@ -734,31 +734,31 @@
 },
 "G3_town": {
 "act": 3,
-"img": "act3_sacrifice",
+"img": "z_ziggurat_encampment",
 "kind": "town",
 "name": "Ziggurat Encampment"
 },
 "G4_10": {
 "act": 4,
-"img": "act4_sailing",
+"img": "z_the_excavation",
 "kind": "campaign",
 "name": "The Excavation"
 },
 "G4_11_1a": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_ngakanu",
 "kind": "campaign",
 "name": "Ngakanu"
 },
 "G4_11_1b": {
 "act": 4,
-"img": "act4_sailing",
+"img": "z_ngakanu",
 "kind": "campaign",
 "name": "Ngakanu"
 },
 "G4_11_2": {
 "act": 4,
-"img": "act4_sailing",
+"img": "z_heart_of_the_tribe",
 "kind": "campaign",
 "name": "Heart of the Tribe"
 },
@@ -782,19 +782,19 @@
 },
 "G4_1_1": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_isle_of_kin",
 "kind": "campaign",
 "name": "Isle of Kin"
 },
 "G4_1_2": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_volcanic_warrens",
 "kind": "campaign",
 "name": "Volcanic Warrens"
 },
 "G4_2_1": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_kedge_bay",
 "kind": "campaign",
 "name": "Kedge Bay"
 },
@@ -806,43 +806,43 @@
 },
 "G4_3_1": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_whakapanu_island",
 "kind": "campaign",
 "name": "Whakapanu Island"
 },
 "G4_3_2": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_singing_caverns",
 "kind": "campaign",
 "name": "Singing Caverns"
 },
 "G4_4_1": {
 "act": 4,
-"img": "act4_sailing",
+"img": "z_eye_of_hinekora",
 "kind": "campaign",
 "name": "Eye of Hinekora"
 },
 "G4_4_2": {
 "act": 4,
-"img": "act4_sailing",
+"img": "z_halls_of_the_dead",
 "kind": "campaign",
 "name": "Halls of the Dead"
 },
 "G4_4_3": {
 "act": 4,
-"img": "act4_sailing",
+"img": "z_trial_of_the_ancestors",
 "kind": "campaign",
 "name": "Trial of the Ancestors"
 },
 "G4_5_1": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_abandoned_prison",
 "kind": "campaign",
 "name": "Abandoned Prison"
 },
 "G4_5_2": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_solitary_confinement",
 "kind": "campaign",
 "name": "Solitary Confinement"
 },
@@ -854,19 +854,19 @@
 },
 "G4_7": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_shrike_island",
 "kind": "campaign",
 "name": "Shrike Island"
 },
 "G4_8a": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_arastas",
 "kind": "campaign",
 "name": "Arastas"
 },
 "G4_8b": {
 "act": 4,
-"img": "act4_sailing",
+"img": "z_arastas",
 "kind": "campaign",
 "name": "Arastas"
 },
@@ -884,7 +884,7 @@
 },
 "G4_town": {
 "act": 4,
-"img": "act4_trade",
+"img": "z_kingsmarch",
 "kind": "town",
 "name": "Kingsmarch"
 },
@@ -926,7 +926,7 @@
 },
 "HideoutArcaneIsle": {
 "act": 1,
-"img": "atlas",
+"img": "z_arcaneislehideout",
 "kind": "hideout",
 "name": "Arcane Isle Hideout"
 },
@@ -998,7 +998,7 @@
 },
 "HideoutBeaconOfSalvation": {
 "act": 1,
-"img": "atlas",
+"img": "z_beaconofsalvationhideout",
 "kind": "hideout",
 "name": "Beacon of Salvation Hideout"
 },
@@ -1058,7 +1058,7 @@
 },
 "HideoutBlankJungle": {
 "act": 1,
-"img": "atlas",
+"img": "z_blankjunglehideout",
 "kind": "hideout",
 "name": "Jungle Clearing Hideout"
 },
@@ -1088,19 +1088,19 @@
 },
 "HideoutBlankVolcanicCave": {
 "act": 1,
-"img": "atlas",
+"img": "z_blankvolcaniccavehideout",
 "kind": "hideout",
 "name": "Volcanic Cave Hideout"
 },
 "HideoutCanal": {
 "act": 1,
-"img": "atlas",
+"img": "z_canalhideout",
 "kind": "hideout",
 "name": "Canal Hideout"
 },
 "HideoutCanopy": {
 "act": 1,
-"img": "atlas",
+"img": "z_canopyhideout",
 "kind": "hideout",
 "name": "Canopy Hideout"
 },
@@ -1112,7 +1112,7 @@
 },
 "HideoutChaos": {
 "act": 1,
-"img": "atlas",
+"img": "z_chaoshideout",
 "kind": "hideout",
 "name": "Chaos Hideout"
 },
@@ -1124,7 +1124,7 @@
 },
 "HideoutColossalTitan": {
 "act": 1,
-"img": "atlas",
+"img": "z_titanapexhideout",
 "kind": "hideout",
 "name": "Titan Apex Hideout"
 },
@@ -1166,7 +1166,7 @@
 },
 "HideoutDreadnought": {
 "act": 1,
-"img": "atlas",
+"img": "z_dreadnoughthideout",
 "kind": "hideout",
 "name": "The Dreadnought Hideout"
 },
@@ -1178,7 +1178,7 @@
 },
 "HideoutFelled": {
 "act": 1,
-"img": "atlas",
+"img": "z_felledhideout",
 "kind": "hideout",
 "name": "Felled Hideout"
 },
@@ -1196,7 +1196,7 @@
 },
 "HideoutHourglass": {
 "act": 1,
-"img": "atlas",
+"img": "z_hourglasshideout",
 "kind": "hideout",
 "name": "Hourglass Hideout"
 },
@@ -1232,7 +1232,7 @@
 },
 "HideoutLimestone": {
 "act": 1,
-"img": "atlas",
+"img": "z_limestonehideout",
 "kind": "hideout",
 "name": "Limestone Hideout"
 },
@@ -1244,7 +1244,7 @@
 },
 "HideoutMonolith": {
 "act": 1,
-"img": "atlas",
+"img": "z_monolithhideout",
 "kind": "hideout",
 "name": "Monolith Hideout"
 },
@@ -1268,13 +1268,13 @@
 },
 "HideoutPrison": {
 "act": 1,
-"img": "atlas",
+"img": "z_prison_hideout",
 "kind": "hideout",
 "name": "Prison Hideout"
 },
 "HideoutRacetrack": {
 "act": 1,
-"img": "atlas",
+"img": "z_vastiri_racecourse_hideout",
 "kind": "hideout",
 "name": "Vastiri Racecourse Hideout"
 },
@@ -1286,7 +1286,7 @@
 },
 "HideoutSacrifice": {
 "act": 1,
-"img": "atlas",
+"img": "z_sacrificehideout",
 "kind": "hideout",
 "name": "Sacrificial Apex Hideout"
 },
@@ -1298,25 +1298,25 @@
 },
 "HideoutShipgraveyard": {
 "act": 1,
-"img": "atlas",
+"img": "z_shipwreckhideout",
 "kind": "hideout",
 "name": "Shipwreck Hideout"
 },
 "HideoutShipwreck": {
 "act": 1,
-"img": "atlas",
+"img": "z_shipwreckhideout",
 "kind": "hideout",
 "name": "Kraken&#039;s Cove Hideout"
 },
 "HideoutShoreline": {
 "act": 1,
-"img": "atlas",
+"img": "z_shorelinehideout",
 "kind": "hideout",
 "name": "Shoreline Hideout"
 },
 "HideoutShrine": {
 "act": 1,
-"img": "atlas",
+"img": "z_shrinehideout",
 "kind": "hideout",
 "name": "Shrine Hideout"
 },
@@ -1364,13 +1364,13 @@
 },
 "HideoutTranscendent": {
 "act": 1,
-"img": "atlas",
+"img": "z_transcendenthideout",
 "kind": "hideout",
 "name": "Transcendent Hideout"
 },
 "HideoutTwisted": {
 "act": 1,
-"img": "atlas",
+"img": "z_twistedhideout",
 "kind": "hideout",
 "name": "Twisted Hideout"
 },
@@ -1382,7 +1382,7 @@
 },
 "HideoutVerdant": {
 "act": 1,
-"img": "atlas",
+"img": "z_verdanthideout",
 "kind": "hideout",
 "name": "Overgrown Apex Hideout"
 },
@@ -1430,7 +1430,7 @@
 },
 "KaruiShowcase": {
 "act": 4,
-"img": null,
+"img": "z_heart_of_the_tribe",
 "kind": "other",
 "name": "Heart of the Tribe"
 },
@@ -1688,7 +1688,7 @@
 },
 "MapHideoutCanal_Claimable": {
 "act": 10,
-"img": "atlas",
+"img": "z_canal_hideout",
 "kind": "map",
 "name": "Canal Hideout"
 },
@@ -1700,19 +1700,19 @@
 },
 "MapHideoutFelled_Claimable": {
 "act": 10,
-"img": "atlas",
+"img": "z_felled_hideout",
 "kind": "map",
 "name": "Felled Hideout"
 },
 "MapHideoutLimestone_Claimable": {
 "act": 10,
-"img": "atlas",
+"img": "z_limestone_hideout",
 "kind": "map",
 "name": "Limestone Hideout"
 },
 "MapHideoutPrison_Claimable": {
 "act": 10,
-"img": "atlas",
+"img": "z_prison_hideout",
 "kind": "map",
 "name": "Prison Hideout"
 },
@@ -1724,7 +1724,7 @@
 },
 "MapHideoutShrine_Claimable": {
 "act": 10,
-"img": "atlas",
+"img": "z_shrine_hideout",
 "kind": "map",
 "name": "Shrine Hideout"
 },
@@ -2444,133 +2444,133 @@
 },
 "P1_1": {
 "act": 6,
-"img": "village",
+"img": "z_scorched_farmlands",
 "kind": "other",
 "name": "Scorched Farmlands"
 },
 "P1_2": {
 "act": 6,
-"img": "old_forest",
+"img": "z_stones_of_serle",
 "kind": "other",
 "name": "Stones of Serle"
 },
 "P1_3": {
 "act": 6,
-"img": "old_forest",
+"img": "z_the_blackwood",
 "kind": "other",
 "name": "The Blackwood"
 },
 "P1_4": {
 "act": 6,
-"img": "graveyard",
+"img": "z_holten",
 "kind": "other",
 "name": "Holten"
 },
 "P1_5": {
 "act": 6,
-"img": "village",
+"img": "z_wolvenhold",
 "kind": "other",
 "name": "Wolvenhold"
 },
 "P1_6": {
 "act": 6,
-"img": "village",
+"img": "z_holten_estate",
 "kind": "other",
 "name": "Holten Estate"
 },
 "P1_Town": {
 "act": 6,
-"img": "village",
+"img": "z_the_refuge",
 "kind": "town",
 "name": "The Refuge"
 },
 "P2_1": {
 "act": 6,
-"img": "caravan_landscape",
+"img": "z_the_khari_crossing",
 "kind": "other",
 "name": "The Khari Crossing"
 },
 "P2_2": {
 "act": 6,
-"img": "caravan_landscape",
+"img": "z_pools_of_khatal",
 "kind": "other",
 "name": "Pools of Khatal"
 },
 "P2_3": {
 "act": 6,
-"img": "caravan_landscape",
+"img": "z_sel_khari_sanctuary",
 "kind": "other",
 "name": "Sel Khari Sanctuary"
 },
 "P2_5": {
 "act": 6,
-"img": "caravan_landscape",
+"img": "z_the_galai_gates",
 "kind": "other",
 "name": "The Galai Gates"
 },
 "P2_6": {
 "act": 6,
-"img": "caravan_landscape",
+"img": "z_qimah",
 "kind": "other",
 "name": "Qimah"
 },
 "P2_7": {
 "act": 6,
-"img": "trialof_sekhemas",
+"img": "z_qimah_reservoir",
 "kind": "other",
 "name": "Qimah Reservoir"
 },
 "P2_Town": {
 "act": 6,
-"img": "caravan",
+"img": "z_the_khari_bazaar",
 "kind": "town",
 "name": "The Khari Bazaar"
 },
 "P3_1": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_ashen_forest",
 "kind": "other",
 "name": "Ashen Forest"
 },
 "P3_2": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_kriar_village",
 "kind": "other",
 "name": "Kriar Village"
 },
 "P3_3": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_glacial_tarn",
 "kind": "other",
 "name": "Glacial Tarn"
 },
 "P3_4": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_howling_caves",
 "kind": "other",
 "name": "Howling Caves"
 },
 "P3_5": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_kriar_peaks",
 "kind": "other",
 "name": "Kriar Peaks"
 },
 "P3_6": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_etched_ravine",
 "kind": "other",
 "name": "Etched Ravine"
 },
 "P3_7": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_the_cuachic_vault",
 "kind": "other",
 "name": "The Cuachic Vault"
 },
 "P3_Town": {
 "act": 6,
-"img": "act3_sacrifice",
+"img": "z_the_glade",
 "kind": "town",
 "name": "The Glade"
 },
@@ -2594,97 +2594,97 @@
 },
 "Sanctum_1": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_1_Foyer_1": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_1_Foyer_2": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_1_Foyer_3": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_2": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_2_Foyer_1": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_2_Foyer_2": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_2_Foyer_3": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_3": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_3_Foyer_1": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_3_Foyer_2": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_3_Foyer_3": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_4": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_4_Foyer_1": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_4_Foyer_2": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
 "Sanctum_4_Foyer_3": {
 "act": 2,
-"img": "trialof_sekhemas",
+"img": "z_trial_of_the_sekhemas",
 "kind": "other",
 "name": "Trial of the Sekhemas"
 },
